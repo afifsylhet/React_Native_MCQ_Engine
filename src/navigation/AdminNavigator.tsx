@@ -45,7 +45,12 @@ const stackScreenOptions = {
     headerTitleStyle: {
         fontFamily: 'Sora_700Bold',
         fontSize: 18,
+        color: colors.textPrimary,
     },
+    headerStyle: { backgroundColor: colors.surface },
+    headerTintColor: colors.primary,
+    headerShadowVisible: false,
+    contentStyle: { backgroundColor: colors.background },
 };
 
 const DashboardStackScreen = () => (
@@ -166,20 +171,21 @@ export const AdminNavigator = () => {
                 tabBarInactiveTintColor: colors.textTertiary,
                 tabBarStyle: {
                     backgroundColor: colors.surface,
-                    borderTopWidth: 0,
-                    elevation: 20,
-                    shadowColor: '#000',
-                    shadowOffset: { width: 0, height: -2 },
-                    shadowOpacity: 0.08,
-                    shadowRadius: 8,
-                    height: 60 + bottomPadding,
+                    borderTopWidth: 1,
+                    borderTopColor: colors.border,
+                    elevation: 12,
+                    shadowColor: colors.shadow,
+                    shadowOffset: { width: 0, height: -4 },
+                    shadowOpacity: 0.06,
+                    shadowRadius: 12,
+                    height: 62 + bottomPadding,
                     paddingBottom: bottomPadding,
-                    paddingTop: 6,
+                    paddingTop: 8,
                 },
                 tabBarLabelStyle: {
                     fontSize: 11,
-                    fontFamily: 'Nunito_400Regular',
-                    marginTop: -4,
+                    fontFamily: 'Nunito_600SemiBold',
+                    marginTop: -2,
                 },
             }}
         >

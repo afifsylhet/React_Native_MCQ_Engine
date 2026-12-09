@@ -80,6 +80,9 @@ const CircularProgress = ({ percentage, size = 200, strokeWidth = 8 }) => {
             <View
                 style={{
                     position: 'absolute',
+                    top: 0,
+                    width: size,
+                    height: size,
                     alignItems: 'center',
                     justifyContent: 'center',
                 }}
@@ -87,7 +90,7 @@ const CircularProgress = ({ percentage, size = 200, strokeWidth = 8 }) => {
                 <Text
                     style={{
                         fontSize: 56,
-                        fontFamily: typography.fontDisplay,
+                        fontFamily: typography.fontDisplayBold,
                         fontWeight: typography.weights.bold,
                         color: progressColor,
                     }}
@@ -120,7 +123,7 @@ const StatBar = ({ label, value, max, color, icon }: any) => {
                 <Text
                     style={{
                         fontSize: typography.scale.base.fontSize,
-                        fontFamily: typography.fontDisplay,
+                        fontFamily: typography.fontDisplayBold,
                         fontWeight: typography.weights.bold,
                         color: color,
                     }}
@@ -280,18 +283,19 @@ export const ExamResultScreen: React.FC<ExamResultScreenProps> = ({
                 </Animated.View>
 
                 {/* Circular Progress Indicator */}
-                <Animated.View
-                    style={[
-                        {
-                            alignItems: 'center',
-                            paddingVertical: spacing.lg,
-                            justifyContent: 'center',
-                        },
-                        animatedScaleStyle,
-                    ]}
-                    entering={FadeInDown.delay(100)}
-                >
-                    <CircularProgress percentage={percentageScore} size={220} strokeWidth={10} />
+                <Animated.View entering={FadeInDown.delay(100)}>
+                    <Animated.View
+                        style={[
+                            {
+                                alignItems: 'center',
+                                paddingVertical: spacing.lg,
+                                justifyContent: 'center',
+                            },
+                            animatedScaleStyle,
+                        ]}
+                    >
+                        <CircularProgress percentage={percentageScore} size={220} strokeWidth={10} />
+                    </Animated.View>
                 </Animated.View>
 
                 {/* Score Summary Cards */}
@@ -311,7 +315,7 @@ export const ExamResultScreen: React.FC<ExamResultScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale.base.fontSize,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.textPrimary,
                                 }}
@@ -338,7 +342,7 @@ export const ExamResultScreen: React.FC<ExamResultScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale.base.fontSize,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.textPrimary,
                                 }}
@@ -365,7 +369,7 @@ export const ExamResultScreen: React.FC<ExamResultScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale.base.fontSize,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.textPrimary,
                                 }}
@@ -397,7 +401,7 @@ export const ExamResultScreen: React.FC<ExamResultScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale.base.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                             marginBottom: spacing.md,
@@ -446,7 +450,7 @@ export const ExamResultScreen: React.FC<ExamResultScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale.sm.fontSize,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.textPrimary,
                                 }}
@@ -465,7 +469,7 @@ export const ExamResultScreen: React.FC<ExamResultScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.base.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.primary,
                                         }}
@@ -484,7 +488,7 @@ export const ExamResultScreen: React.FC<ExamResultScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.base.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.accent,
                                         }}
@@ -587,7 +591,7 @@ export const ExamResultScreen: React.FC<ExamResultScreenProps> = ({
                         <Text
                             style={{
                                 fontSize: typography.scale.sm.fontSize,
-                                fontFamily: typography.fontBody,
+                                fontFamily: typography.fontBodySemibold,
                                 fontWeight: typography.weights.semibold,
                                 color: colors.primary,
                             }}

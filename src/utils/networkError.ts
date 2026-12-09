@@ -33,6 +33,21 @@ export const isNetworkError = (error: any): boolean => {
 };
 
 /**
+ * Logs an error that the UI has already reported to the user (e.g. via Toast).
+ * Expected client errors (4xx: wrong password, invalid OTP, validation…) are
+ * logged quietly in dev so they don't raise the red LogBox overlay; anything
+ * else (5xx, network, unexpected exceptions) is still logged as an error.
+ */
+export const logHandledError = (tag: string, error: any) => {
+    const status: number | undefined = error?.response?.status;
+    if (status !== undefined && status >= 400 && status < 500) {
+        if (__DEV__) console.log(`${tag} ${status}: ${error?.response?.data?.message ?? error?.message}`);
+        return;
+    }
+    console.error(tag, error);
+};
+
+/**
  * Shows a network error alert to the user
  */
 export const showNetworkErrorAlert = () => {

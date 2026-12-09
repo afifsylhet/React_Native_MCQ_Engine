@@ -262,7 +262,7 @@ export const PlansScreen: React.FC<PlansScreenProps> = ({ navigation }) => {
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                         }}
@@ -301,7 +301,7 @@ export const PlansScreen: React.FC<PlansScreenProps> = ({ navigation }) => {
                             <Text
                                 style={{
                                     fontSize: typography.scale.sm.fontSize,
-                                    fontFamily: typography.fontBody,
+                                    fontFamily: typography.fontBodySemibold,
                                     fontWeight: typography.weights.semibold,
                                     color: colors.warning,
                                 }}
@@ -338,7 +338,7 @@ export const PlansScreen: React.FC<PlansScreenProps> = ({ navigation }) => {
                                 <Text
                                     style={{
                                         fontSize: typography.scale.sm.fontSize,
-                                        fontFamily: typography.fontBody,
+                                        fontFamily: typography.fontBodySemibold,
                                         fontWeight: typography.weights.semibold,
                                         color: colors.textPrimary,
                                     }}
@@ -419,7 +419,7 @@ export const PlansScreen: React.FC<PlansScreenProps> = ({ navigation }) => {
                                 <Text
                                     style={{
                                         fontSize: typography.scale.sm.fontSize,
-                                        fontFamily: typography.fontBody,
+                                        fontFamily: typography.fontBodySemibold,
                                         fontWeight: typography.weights.semibold,
                                         color: colors.textPrimary,
                                         marginBottom: spacing.sm,
@@ -449,7 +449,7 @@ export const PlansScreen: React.FC<PlansScreenProps> = ({ navigation }) => {
                                     <Text
                                         style={{
                                             fontSize: typography.scale.sm.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                             marginBottom: spacing.xs,
@@ -460,7 +460,7 @@ export const PlansScreen: React.FC<PlansScreenProps> = ({ navigation }) => {
                                     <Text
                                         style={{
                                             fontSize: typography.scale.sm.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.primary,
                                             marginBottom: spacing.xs,
@@ -482,7 +482,7 @@ export const PlansScreen: React.FC<PlansScreenProps> = ({ navigation }) => {
                                 <Text
                                     style={{
                                         fontSize: typography.scale.xs.fontSize,
-                                        fontFamily: typography.fontBody,
+                                        fontFamily: typography.fontBodySemibold,
                                         fontWeight: typography.weights.semibold,
                                         color: colors.textSecondary,
                                         marginBottom: spacing.sm,
@@ -527,7 +527,7 @@ export const PlansScreen: React.FC<PlansScreenProps> = ({ navigation }) => {
                                                     style={{
                                                         textAlign: 'center',
                                                         fontSize: typography.scale.sm.fontSize,
-                                                        fontFamily: typography.fontBody,
+                                                        fontFamily: typography.fontBodySemibold,
                                                         fontWeight: typography.weights.semibold,
                                                         color: isActive
                                                             ? colors.textInverse
@@ -618,7 +618,7 @@ export const PlansScreen: React.FC<PlansScreenProps> = ({ navigation }) => {
                         <Text
                             style={{
                                 fontSize: typography.scale.sm.fontSize,
-                                fontFamily: typography.fontBody,
+                                fontFamily: typography.fontBodySemibold,
                                 fontWeight: typography.weights.semibold,
                                 color: colors.textPrimary,
                             }}

@@ -162,7 +162,7 @@ export const NotificationDetailScreen: React.FC<NotificationDetailScreenProps> =
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                         }}
@@ -228,7 +228,7 @@ export const NotificationDetailScreen: React.FC<NotificationDetailScreenProps> =
                                     <Text
                                         style={{
                                             fontSize: typography.scale.lg.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.textPrimary,
                                             marginTop: spacing.base,

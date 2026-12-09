@@ -117,10 +117,40 @@ export const adminApi = {
     },
 
     /**
+     * Download every user (matching the optional filters, no pagination) as CSV text
+     */
+    exportUsersCsv: async (
+        filters: Omit<GetUsersFilters, 'page' | 'limit'> = {}
+    ): Promise<string> => {
+        const params = new URLSearchParams();
+        if (filters.studentType) params.append('studentType', filters.studentType);
+        if (filters.role) params.append('role', filters.role);
+        if (filters.isActive !== undefined) params.append('isActive', filters.isActive.toString());
+        if (filters.search) params.append('search', filters.search);
+        const query = params.toString();
+
+        const response = await apiClient.get(`/users/export${query ? `?${query}` : ''}`, {
+            responseType: 'text',
+            headers: { Accept: 'text/csv' },
+            timeout: 120000,
+            transformResponse: (data) => data, // keep raw CSV, don't JSON-parse
+        });
+        return response.data as string;
+    },
+
+    /**
      * Deactivate a user account by email
      */
     deactivateUser: async (email: string) => {
         const response = await apiClient.post('/users/deactivate', { email });
+        return response.data;
+    },
+
+    /**
+     * Permanently delete a user account and all of its data (cannot be undone)
+     */
+    deleteUser: async (userId: string) => {
+        const response = await apiClient.delete(`/users/${userId}`);
         return response.data;
     },
 

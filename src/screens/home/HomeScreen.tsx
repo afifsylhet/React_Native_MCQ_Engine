@@ -95,7 +95,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
             id: 'model-test',
             icon: 'clipboard-text',
             label: 'মডেল টেস্ট',
-            color: colors.primary,
+            color: '#7C3AED',
             onPress: () =>
                 navigation.navigate('Exams', {
                     screen: 'ExamHub',
@@ -105,7 +105,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
             id: 'practice',
             icon: 'bookshelf',
             label: 'অনুশীলন',
-            color: colors.primary,
+            color: colors.warning,
             onPress: () =>
                 navigation.navigate('Exams', {
                     screen: 'ExamHub',
@@ -115,7 +115,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
             id: 'history',
             icon: 'history',
             label: 'আমার ইতিহাস',
-            color: colors.primary,
+            color: colors.success,
             onPress: () =>
                 navigation.navigate('Profile', {
                     screen: 'History',

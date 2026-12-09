@@ -91,7 +91,7 @@ export const PlanCard: React.FC<PlanCardProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale.xs.fontSize,
-                            fontFamily: typography.fontBody,
+                            fontFamily: typography.fontBodyBold,
                             fontWeight: typography.weights.bold,
                             color: colors.surface,
                         }}
@@ -106,7 +106,7 @@ export const PlanCard: React.FC<PlanCardProps> = ({
                 <Text
                     style={{
                         fontSize: typography.scale.lg.fontSize,
-                        fontFamily: typography.fontDisplay,
+                        fontFamily: typography.fontDisplayBold,
                         fontWeight: typography.weights.bold,
                         color: colors.textPrimary,
                         marginBottom: spacing.xs,
@@ -138,7 +138,7 @@ export const PlanCard: React.FC<PlanCardProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.primary,
                         }}
@@ -206,7 +206,7 @@ export const PlanCard: React.FC<PlanCardProps> = ({
                 <Text
                     style={{
                         fontSize: typography.scale.sm.fontSize,
-                        fontFamily: typography.fontBody,
+                        fontFamily: typography.fontBodySemibold,
                         fontWeight: typography.weights.semibold,
                         color: isSelected ? colors.textInverse : colors.primary,
                     }}

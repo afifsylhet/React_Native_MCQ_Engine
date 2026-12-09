@@ -110,7 +110,7 @@ export const ExamReviewScreen: React.FC<ExamReviewScreenProps> = ({
                 <Text
                     style={{
                         fontSize: typography.scale.sm.fontSize,
-                        fontFamily: typography.fontDisplay,
+                        fontFamily: typography.fontDisplayBold,
                         fontWeight: typography.weights.bold,
                         color:
                             selectedQuestion === index
@@ -305,7 +305,7 @@ export const ExamReviewScreen: React.FC<ExamReviewScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                             marginBottom: spacing.sm,
@@ -325,7 +325,7 @@ export const ExamReviewScreen: React.FC<ExamReviewScreenProps> = ({
                                 <Text
                                     style={{
                                         fontSize: typography.scale.lg.fontSize,
-                                        fontFamily: typography.fontDisplay,
+                                        fontFamily: typography.fontDisplayBold,
                                         fontWeight: typography.weights.bold,
                                         color: colors.success,
                                     }}
@@ -348,7 +348,7 @@ export const ExamReviewScreen: React.FC<ExamReviewScreenProps> = ({
                                 <Text
                                     style={{
                                         fontSize: typography.scale.lg.fontSize,
-                                        fontFamily: typography.fontDisplay,
+                                        fontFamily: typography.fontDisplayBold,
                                         fontWeight: typography.weights.bold,
                                         color: colors.error,
                                     }}
@@ -371,7 +371,7 @@ export const ExamReviewScreen: React.FC<ExamReviewScreenProps> = ({
                                 <Text
                                     style={{
                                         fontSize: typography.scale.lg.fontSize,
-                                        fontFamily: typography.fontDisplay,
+                                        fontFamily: typography.fontDisplayBold,
                                         fontWeight: typography.weights.bold,
                                         color: colors.primary,
                                     }}
@@ -424,7 +424,7 @@ export const ExamReviewScreen: React.FC<ExamReviewScreenProps> = ({
                         <Text
                             style={{
                                 fontSize: typography.scale.xs.fontSize,
-                                fontFamily: typography.fontBody,
+                                fontFamily: typography.fontBodySemibold,
                                 fontWeight: typography.weights.semibold,
                                 color: colors.textSecondary,
                                 marginBottom: spacing.base,
@@ -437,7 +437,7 @@ export const ExamReviewScreen: React.FC<ExamReviewScreenProps> = ({
                         <Text
                             style={{
                                 fontSize: typography.scale.base.fontSize,
-                                fontFamily: typography.fontDisplay,
+                                fontFamily: typography.fontDisplayBold,
                                 fontWeight: typography.weights.bold,
                                 color: colors.textPrimary,
                                 marginBottom: spacing.lg,
@@ -481,7 +481,7 @@ export const ExamReviewScreen: React.FC<ExamReviewScreenProps> = ({
                                 <Text
                                     style={{
                                         fontSize: typography.scale.base.fontSize,
-                                        fontFamily: typography.fontDisplay,
+                                        fontFamily: typography.fontDisplayBold,
                                         fontWeight: typography.weights.bold,
                                         color: currentAnswer.isCorrect
                                             ? colors.success
@@ -503,7 +503,7 @@ export const ExamReviewScreen: React.FC<ExamReviewScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.sm.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                             marginBottom: spacing.base,

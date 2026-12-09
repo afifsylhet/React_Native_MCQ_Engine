@@ -62,7 +62,7 @@ export const InvoiceScreen: React.FC<Props> = ({ navigation }) => {
 
             {isLoading && (
                 <View style={{ alignItems: 'center', paddingVertical: 40 }}>
-                    <ActivityIndicator size="large" color="#3B82F6" />
+                    <ActivityIndicator size="large" color="#4F46E5" />
                 </View>
             )}
 
@@ -76,7 +76,7 @@ export const InvoiceScreen: React.FC<Props> = ({ navigation }) => {
                         onPress={() => refetch()}
                         style={{
                             marginTop: 12,
-                            backgroundColor: '#3B82F6',
+                            backgroundColor: '#4F46E5',
                             paddingVertical: 8,
                             paddingHorizontal: 20,
                             borderRadius: 8,

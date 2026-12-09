@@ -14,6 +14,7 @@ import Toast from 'react-native-toast-message';
 import { AuthStackParamList } from '../../navigation/types';
 import { useAuth } from '../../hooks/useAuth';
 import { formatApiError } from '../../utils/formatters';
+import { logHandledError } from '../../utils/networkError';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Login'>;
 
@@ -58,7 +59,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
                 text2: 'বিডি নার্সিং প্রিপারেশণে স্বাগতম',
             });
         } catch (error: any) {
-            console.error('[LoginScreen] Login error:', error);
+            logHandledError('[LoginScreen] Login error:', error);
             Toast.show({
                 type: 'error',
                 text1: 'লগইন ব্যর্থ হয়েছে',
@@ -223,7 +224,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
                     >
                         <Text
                             style={{
-                                color: '#3B82F6',
+                                color: '#4F46E5',
                                 fontSize: 14,
                                 fontWeight: '600',
                             }}
@@ -237,7 +238,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
                         onPress={handleLogin}
                         disabled={isLoading}
                         style={{
-                            backgroundColor: isLoading ? '#93C5FD' : '#3B82F6',
+                            backgroundColor: isLoading ? '#A5B4FC' : '#4F46E5',
                             paddingVertical: 14,
                             paddingHorizontal: 24,
                             borderRadius: 8,
@@ -278,7 +279,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
                         >
                             <Text
                                 style={{
-                                    color: '#3B82F6',
+                                    color: '#4F46E5',
                                     fontSize: 14,
                                     fontWeight: '600',
                                 }}

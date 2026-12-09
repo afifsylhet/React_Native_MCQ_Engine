@@ -162,7 +162,7 @@ export const SubscriptionScreen: React.FC<SubscriptionScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                         }}
@@ -206,7 +206,7 @@ export const SubscriptionScreen: React.FC<SubscriptionScreenProps> = ({
                                 <Text
                                     style={{
                                         fontSize: typography.scale.lg.fontSize,
-                                        fontFamily: typography.fontDisplay,
+                                        fontFamily: typography.fontDisplayBold,
                                         fontWeight: typography.weights.bold,
                                         color: colors.textPrimary,
                                     }}
@@ -241,7 +241,7 @@ export const SubscriptionScreen: React.FC<SubscriptionScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale['2xl'].fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.primary,
                                         }}
@@ -279,7 +279,7 @@ export const SubscriptionScreen: React.FC<SubscriptionScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.xs.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                         }}
@@ -305,7 +305,7 @@ export const SubscriptionScreen: React.FC<SubscriptionScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.xs.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: isExpiringSoon
                                                 ? colors.error
@@ -333,7 +333,7 @@ export const SubscriptionScreen: React.FC<SubscriptionScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.xs.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.primary,
                                         }}
@@ -392,7 +392,7 @@ export const SubscriptionScreen: React.FC<SubscriptionScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale.base.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                             marginBottom: spacing.md,

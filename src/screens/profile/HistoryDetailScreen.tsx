@@ -89,7 +89,7 @@ export const HistoryDetailScreen: React.FC<HistoryDetailScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textInverse,
                             marginBottom: spacing.base,
@@ -147,7 +147,7 @@ export const HistoryDetailScreen: React.FC<HistoryDetailScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale['3xl'].fontSize,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: isPassed ? colors.success : colors.error,
                                 }}
@@ -207,7 +207,7 @@ export const HistoryDetailScreen: React.FC<HistoryDetailScreenProps> = ({
                                         <Text
                                             style={{
                                                 fontSize: typography.scale.base.fontSize,
-                                                fontFamily: typography.fontDisplay,
+                                                fontFamily: typography.fontDisplayBold,
                                                 fontWeight: typography.weights.bold,
                                                 color: colors.success,
                                                 marginTop: spacing.xs,
@@ -258,7 +258,7 @@ export const HistoryDetailScreen: React.FC<HistoryDetailScreenProps> = ({
                                         <Text
                                             style={{
                                                 fontSize: typography.scale.base.fontSize,
-                                                fontFamily: typography.fontDisplay,
+                                                fontFamily: typography.fontDisplayBold,
                                                 fontWeight: typography.weights.bold,
                                                 color: colors.error,
                                                 marginTop: spacing.xs,
@@ -296,7 +296,7 @@ export const HistoryDetailScreen: React.FC<HistoryDetailScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.base.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.accent,
                                             marginTop: spacing.xs,
@@ -321,7 +321,7 @@ export const HistoryDetailScreen: React.FC<HistoryDetailScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale.base.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                             marginBottom: spacing.md,
@@ -347,7 +347,7 @@ export const HistoryDetailScreen: React.FC<HistoryDetailScreenProps> = ({
                                             <Text
                                                 style={{
                                                     fontSize: typography.scale.sm.fontSize,
-                                                    fontFamily: typography.fontBody,
+                                                    fontFamily: typography.fontBodySemibold,
                                                     fontWeight: typography.weights.semibold,
                                                     color: colors.textPrimary,
                                                 }}
@@ -357,7 +357,7 @@ export const HistoryDetailScreen: React.FC<HistoryDetailScreenProps> = ({
                                             <Text
                                                 style={{
                                                     fontSize: typography.scale.sm.fontSize,
-                                                    fontFamily: typography.fontDisplay,
+                                                    fontFamily: typography.fontDisplayBold,
                                                     fontWeight: typography.weights.bold,
                                                     color: colors.primary,
                                                 }}

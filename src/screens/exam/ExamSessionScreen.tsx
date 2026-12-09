@@ -474,7 +474,7 @@ export const ExamSessionScreen: React.FC<ExamSessionScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale.sm.fontSize,
-                            fontFamily: typography.fontBody,
+                            fontFamily: typography.fontBodySemibold,
                             fontWeight: typography.weights.semibold,
                             color: colors.textInverse,
                             flex: 1,
@@ -504,7 +504,7 @@ export const ExamSessionScreen: React.FC<ExamSessionScreenProps> = ({
                         <Text
                             style={{
                                 fontSize: typography.scale.sm.fontSize,
-                                fontFamily: typography.fontDisplay,
+                                fontFamily: typography.fontDisplayBold,
                                 fontWeight: typography.weights.bold,
                                 color: timeRemaining && timeRemaining < 60 ? colors.error : colors.textInverse,
                             }}
@@ -550,7 +550,7 @@ export const ExamSessionScreen: React.FC<ExamSessionScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale.xs.fontSize,
-                            fontFamily: typography.fontBody,
+                            fontFamily: typography.fontBodySemibold,
                             fontWeight: typography.weights.semibold,
                             color: colors.textSecondary,
                             marginBottom: spacing.md,
@@ -562,7 +562,7 @@ export const ExamSessionScreen: React.FC<ExamSessionScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale.base.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                             lineHeight: typography.scale.base.fontSize * 1.5,
@@ -598,7 +598,7 @@ export const ExamSessionScreen: React.FC<ExamSessionScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale.xs.fontSize,
-                                    fontFamily: typography.fontBody,
+                                    fontFamily: typography.fontBodySemibold,
                                     color: colors.primary,
                                     fontWeight: typography.weights.semibold,
                                 }}
@@ -629,7 +629,7 @@ export const ExamSessionScreen: React.FC<ExamSessionScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale.xs.fontSize,
-                                    fontFamily: typography.fontBody,
+                                    fontFamily: typography.fontBodySemibold,
                                     color: colors.error,
                                     fontWeight: typography.weights.semibold,
                                 }}
@@ -654,7 +654,7 @@ export const ExamSessionScreen: React.FC<ExamSessionScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale.xs.fontSize,
-                                    fontFamily: typography.fontBody,
+                                    fontFamily: typography.fontBodyBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.primary,
                                 }}
@@ -817,7 +817,7 @@ export const ExamSessionScreen: React.FC<ExamSessionScreenProps> = ({
                                         <Text
                                             style={{
                                                 fontSize: typography.scale.sm.fontSize,
-                                                fontFamily: typography.fontDisplay,
+                                                fontFamily: typography.fontDisplayBold,
                                                 fontWeight: typography.weights.bold,
                                                 color:
                                                     statementAnswer === true
@@ -851,7 +851,7 @@ export const ExamSessionScreen: React.FC<ExamSessionScreenProps> = ({
                                         <Text
                                             style={{
                                                 fontSize: typography.scale.sm.fontSize,
-                                                fontFamily: typography.fontDisplay,
+                                                fontFamily: typography.fontDisplayBold,
                                                 fontWeight: typography.weights.bold,
                                                 color:
                                                     statementAnswer === false
@@ -988,7 +988,7 @@ export const ExamSessionScreen: React.FC<ExamSessionScreenProps> = ({
                         <Text
                             style={{
                                 fontSize: typography.scale.base.fontSize,
-                                fontFamily: typography.fontDisplay,
+                                fontFamily: typography.fontDisplayBold,
                                 fontWeight: typography.weights.bold,
                                 color: colors.textPrimary,
                             }}

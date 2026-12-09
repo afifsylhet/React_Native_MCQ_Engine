@@ -1,6 +1,24 @@
-import * as Notifications from 'expo-notifications';
+import type * as NotificationsModule from 'expo-notifications';
 import * as Device from 'expo-device';
+import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { Platform } from 'react-native';
+
+// Expo Go on Android (SDK 53+) throws as soon as expo-notifications is imported,
+// so the module is loaded lazily and skipped entirely there. Development and
+// production builds are unaffected.
+export const isNotificationsSupported = !(
+    Constants.executionEnvironment === ExecutionEnvironment.StoreClient &&
+    Platform.OS === 'android'
+);
+
+let notificationsModule: typeof NotificationsModule | null = null;
+const getNotifications = (): typeof NotificationsModule | null => {
+    if (!isNotificationsSupported) return null;
+    if (!notificationsModule) {
+        notificationsModule = require('expo-notifications');
+    }
+    return notificationsModule;
+};
 
 interface PushNotification {
     title: string;
@@ -13,6 +31,13 @@ interface PushNotification {
  * Should be called in app initialization
  */
 export const initializePushNotifications = async () => {
+    const Notifications = getNotifications();
+    if (!Notifications) {
+        // Expected in Expo Go on Android — informational only, so no LogBox toast.
+        if (__DEV__) console.log('[Push] Unavailable in Expo Go on Android; skipping setup.');
+        return null;
+    }
+
     if (Platform.OS === 'android') {
         await Notifications.setNotificationChannelAsync('default', {
             name: 'default',
@@ -45,7 +70,7 @@ export const initializePushNotifications = async () => {
             return null;
         }
     } else {
-        console.warn('Must use physical device for Push Notifications');
+        if (__DEV__) console.log('[Push] Skipping setup: push notifications need a physical device.');
         return null;
     }
 };
@@ -54,11 +79,11 @@ export const initializePushNotifications = async () => {
  * Handle incoming push notifications
  */
 export const handleNotificationResponse = (
-    response: Notifications.NotificationResponse,
+    response: NotificationsModule.NotificationResponse,
     onNotificationPress: (data: Record<string, any>) => void
 ) => {
     const notification = response.notification;
-    const data = notification.request.content.data;
+    const data = notification.request.content.data ?? {};
     onNotificationPress(data);
 };
 
@@ -69,6 +94,9 @@ export const scheduleLocalNotification = async (
     notification: PushNotification,
     seconds: number = 5
 ) => {
+    const Notifications = getNotifications();
+    if (!Notifications) return;
+
     await Notifications.scheduleNotificationAsync({
         content: {
             title: notification.title,
@@ -77,7 +105,7 @@ export const scheduleLocalNotification = async (
             sound: 'default',
             badge: 1,
         },
-        trigger: { seconds },
+        trigger: { seconds } as NotificationsModule.NotificationTriggerInput,
     });
 };
 
@@ -94,6 +122,8 @@ export const sendLocalNotification = async (
  * Cancel all notifications
  */
 export const cancelAllNotifications = async () => {
+    const Notifications = getNotifications();
+    if (!Notifications) return;
     await Notifications.cancelAllScheduledNotificationsAsync();
 };
 
@@ -101,6 +131,8 @@ export const cancelAllNotifications = async () => {
  * Cancel specific notification
  */
 export const cancelNotification = async (id: string) => {
+    const Notifications = getNotifications();
+    if (!Notifications) return;
     await Notifications.cancelScheduledNotificationAsync(id);
 };
 
@@ -108,6 +140,8 @@ export const cancelNotification = async (id: string) => {
  * Get all scheduled notifications
  */
 export const getScheduledNotifications = async () => {
+    const Notifications = getNotifications();
+    if (!Notifications) return [];
     return await Notifications.getAllScheduledNotificationsAsync();
 };
 
@@ -118,9 +152,12 @@ export const getScheduledNotifications = async () => {
 export const setupNotificationResponseListener = (
     onResponse: (data: Record<string, any>) => void
 ) => {
+    const Notifications = getNotifications();
+    if (!Notifications) return () => {};
+
     const subscription = Notifications.addNotificationResponseReceivedListener(
         (response) => {
-            const data = response.notification.request.content.data;
+            const data = response.notification.request.content.data ?? {};
             onResponse(data);
         }
     );
@@ -133,8 +170,11 @@ export const setupNotificationResponseListener = (
  * Returns unsubscribe function
  */
 export const setupNotificationReceivedListener = (
-    onNotification: (notification: Notifications.Notification) => void
+    onNotification: (notification: NotificationsModule.Notification) => void
 ) => {
+    const Notifications = getNotifications();
+    if (!Notifications) return () => {};
+
     const subscription = Notifications.addNotificationReceivedListener(
         (notification) => {
             onNotification(notification);
@@ -148,11 +188,16 @@ export const setupNotificationReceivedListener = (
  * Set notification handler defaults
  */
 export const setNotificationHandler = () => {
+    const Notifications = getNotifications();
+    if (!Notifications) return;
+
     Notifications.setNotificationHandler({
         handleNotification: async () => ({
             shouldShowAlert: true,
             shouldPlaySound: true,
             shouldSetBadge: true,
+            shouldShowBanner: true,
+            shouldShowList: true,
         }),
     });
 };
@@ -161,6 +206,8 @@ export const setNotificationHandler = () => {
  * Badge count utilities
  */
 export const setBadgeCount = async (count: number) => {
+    const Notifications = getNotifications();
+    if (!Notifications) return;
     try {
         await Notifications.setBadgeCountAsync(count);
     } catch (error) {
@@ -169,6 +216,8 @@ export const setBadgeCount = async (count: number) => {
 };
 
 export const getBadgeCount = async () => {
+    const Notifications = getNotifications();
+    if (!Notifications) return 0;
     try {
         return await Notifications.getBadgeCountAsync();
     } catch (error) {

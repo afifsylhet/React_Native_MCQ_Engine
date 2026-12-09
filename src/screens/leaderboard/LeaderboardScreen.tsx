@@ -32,7 +32,7 @@ const getTopThreeColor = (rank: number): string => {
         case 1:
             return colors.accent;
         case 2:
-            return '#C0C0C0';
+            return '#94A3B8';
         case 3:
             return '#CD7F32';
         default:
@@ -83,7 +83,7 @@ export const LeaderboardScreen: React.FC = () => {
 
     const renderTopThreeCard = (entry: LeaderboardEntry) => {
         const isFirst = entry.rank === 1;
-        const cardHeight = isFirst ? 180 : 150;
+        const medalColor = getTopThreeColor(entry.rank);
 
         return (
             <Animated.View
@@ -91,32 +91,28 @@ export const LeaderboardScreen: React.FC = () => {
                 entering={FadeInDown.delay(entry.rank * 100)}
                 style={{ flex: 1, alignItems: 'center' }}
             >
-                <Card
-                    style={{
-                        width: '100%',
-                        height: cardHeight,
-                        backgroundColor: getTopThreeColor(entry.rank),
-                        opacity: 0.1,
-                        marginBottom: spacing.lg,
-                    }}
-                />
                 <View
                     style={{
-                        position: 'absolute',
-                        alignItems: 'center',
                         width: '100%',
-                        top: isFirst ? spacing.base : spacing.lg,
+                        alignItems: 'center',
+                        paddingTop: isFirst ? spacing.lg : spacing.base,
+                        paddingBottom: isFirst ? spacing.xl : spacing.lg,
+                        paddingHorizontal: spacing.sm,
+                        borderRadius: spacing.borderRadius.xl,
+                        backgroundColor: `${medalColor}1F`,
+                        borderWidth: 1,
+                        borderColor: `${medalColor}55`,
                     }}
                 >
-                    <Text style={{ fontSize: 48, marginBottom: spacing.md }}>
+                    <Text style={{ fontSize: isFirst ? 44 : 38, marginBottom: spacing.sm }}>
                         {getMedal(entry.rank)}
                     </Text>
                     <View
                         style={{
-                            width: 64,
-                            height: 64,
-                            borderRadius: 32,
-                            backgroundColor: getTopThreeColor(entry.rank),
+                            width: isFirst ? 68 : 60,
+                            height: isFirst ? 68 : 60,
+                            borderRadius: 34,
+                            backgroundColor: medalColor,
                             justifyContent: 'center',
                             alignItems: 'center',
                             marginBottom: spacing.md,
@@ -127,7 +123,7 @@ export const LeaderboardScreen: React.FC = () => {
                         <Text
                             style={{
                                 fontSize: typography.scale.lg.fontSize,
-                                fontFamily: typography.fontDisplay,
+                                fontFamily: typography.fontDisplayBold,
                                 fontWeight: typography.weights.bold,
                                 color: colors.textInverse,
                             }}
@@ -138,7 +134,7 @@ export const LeaderboardScreen: React.FC = () => {
                     <Text
                         style={{
                             fontSize: typography.scale.sm.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                             marginBottom: spacing.xs,
@@ -150,10 +146,10 @@ export const LeaderboardScreen: React.FC = () => {
                     </Text>
                     <Text
                         style={{
-                            fontSize: typography.scale.base.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontSize: typography.scale.sm.fontSize,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
-                            color: getTopThreeColor(entry.rank),
+                            color: entry.rank === 2 ? '#64748B' : medalColor,
                         }}
                     >
                         {entry.score} পয়েন্ট
@@ -213,7 +209,7 @@ export const LeaderboardScreen: React.FC = () => {
                                 <Text
                                     style={{
                                         fontSize: typography.scale.sm.fontSize,
-                                        fontFamily: typography.fontDisplay,
+                                        fontFamily: typography.fontDisplayBold,
                                         fontWeight: typography.weights.bold,
                                         color: colors.textPrimary,
                                     }}
@@ -234,7 +230,7 @@ export const LeaderboardScreen: React.FC = () => {
                                 <Text
                                     style={{
                                         fontSize: typography.scale.xs.fontSize,
-                                        fontFamily: typography.fontDisplay,
+                                        fontFamily: typography.fontDisplayBold,
                                         fontWeight: typography.weights.bold,
                                         color: colors.textInverse,
                                     }}
@@ -253,7 +249,7 @@ export const LeaderboardScreen: React.FC = () => {
                                     <Text
                                         style={{
                                             fontSize: typography.scale.sm.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                             flexShrink: 1,
@@ -266,23 +262,13 @@ export const LeaderboardScreen: React.FC = () => {
                                         <Badge variant="primary" text="আপনি" size="small" />
                                     )}
                                 </View>
-                                <Text
-                                    style={{
-                                        fontSize: typography.scale.xs.fontSize,
-                                        fontFamily: typography.fontBody,
-                                        color: colors.textSecondary,
-                                        marginTop: spacing.xs,
-                                    }}
-                                >
-                                    {item.examsTaken}টি পরীক্ষা • {item.accuracy}% নির্ভুলতা
-                                </Text>
                             </View>
                         </View>
                         <View style={{ alignItems: 'flex-end' }}>
                             <Text
                                 style={{
                                     fontSize: typography.scale.base.fontSize,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.primary,
                                 }}
@@ -328,7 +314,7 @@ export const LeaderboardScreen: React.FC = () => {
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                         }}
@@ -372,7 +358,7 @@ export const LeaderboardScreen: React.FC = () => {
                                 <Text
                                     style={{
                                         fontSize: typography.scale.xs.fontSize,
-                                        fontFamily: typography.fontBody,
+                                        fontFamily: typography.fontBodySemibold,
                                         fontWeight: typography.weights.semibold,
                                         color:
                                             selectedExamType === 'admission'
@@ -400,7 +386,7 @@ export const LeaderboardScreen: React.FC = () => {
                                 <Text
                                     style={{
                                         fontSize: typography.scale.xs.fontSize,
-                                        fontFamily: typography.fontBody,
+                                        fontFamily: typography.fontBodySemibold,
                                         fontWeight: typography.weights.semibold,
                                         color:
                                             selectedExamType === 'license'
@@ -449,7 +435,7 @@ export const LeaderboardScreen: React.FC = () => {
                                     <Text
                                         style={{
                                             fontSize: typography.scale.xl.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.primary,
                                         }}
@@ -480,22 +466,12 @@ export const LeaderboardScreen: React.FC = () => {
                                     <Text
                                         style={{
                                             fontSize: typography.scale.xl.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.textPrimary,
                                         }}
                                     >
                                         {myRank.weeklyScore}
-                                    </Text>
-                                    <Text
-                                        style={{
-                                            fontSize: typography.scale.xs.fontSize,
-                                            fontFamily: typography.fontBody,
-                                            color: colors.success,
-                                            marginTop: spacing.xs,
-                                        }}
-                                    >
-                                        {myRank.examsTaken}টি পরীক্ষা • {myRank.accuracy}% নির্ভুলতা
                                     </Text>
                                 </View>
                             </View>
@@ -552,7 +528,7 @@ export const LeaderboardScreen: React.FC = () => {
                             <Text
                                 style={{
                                     fontSize: typography.scale.base.fontSize,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.textPrimary,
                                     marginBottom: spacing.md,

@@ -50,7 +50,7 @@ export const GreetingHeader: React.FC<GreetingHeaderProps> = ({
 
     return (
         <LinearGradient
-            colors={['#0A5C75', '#0F7B6C', '#157F9A']}
+            colors={['#312E81', '#4F46E5', '#7C3AED']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={[styles.container, style]}

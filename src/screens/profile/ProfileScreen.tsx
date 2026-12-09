@@ -7,12 +7,14 @@ import {
     StatusBar,
 } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useIsFocused } from '@react-navigation/native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { ScreenWrapper } from '../../components/ui/ScreenWrapper';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { SkeletonCard } from '../../components/ui/SkeletonCard';
+import { GovernmentDisclaimer } from '../../components/ui/GovernmentDisclaimer';
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 import { spacing } from '../../theme/spacing';
@@ -37,6 +39,8 @@ type ProfileScreenProps = ProfileStackScreenProps<'MyProfile'>;
 
 export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
     const { user, logout } = useAuth();
+    // Light status-bar icons only while this tab is visible, so they don't leak to other tabs
+    const isFocused = useIsFocused();
     const { profile, stats, isLoading } = useProfile();
     const { data: mySubscription } = useMySubscription();
     const sub: any = mySubscription;
@@ -76,8 +80,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
     );
 
     return (
-        <ScreenWrapper scrollable={false} safeTop={true}>
-            <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+        <ScreenWrapper scrollable={false} safeTop={true} topInsetColor={colors.primary}>
+            {isFocused && <StatusBar barStyle="light-content" backgroundColor={colors.primary} />}
 
             <ScrollView showsVerticalScrollIndicator={false}>
                 {/* Header Section */}
@@ -113,7 +117,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                             <Text
                                 style={{
                                     fontSize: 40,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.textInverse,
                                 }}
@@ -127,7 +131,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                             <Text
                                 style={{
                                     fontSize: typography.scale.lg.fontSize,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.textInverse,
                                     marginBottom: spacing.xs,
@@ -200,7 +204,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                             <Text
                                 style={{
                                     fontSize: typography.scale.base.fontSize,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.textInverse,
                                 }}
@@ -232,7 +236,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                             <Text
                                 style={{
                                     fontSize: typography.scale.base.fontSize,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.textInverse,
                                 }}
@@ -264,7 +268,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                             <Text
                                 style={{
                                     fontSize: typography.scale.base.fontSize,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.textInverse,
                                 }}
@@ -296,7 +300,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                     <Text
                         style={{
                             fontSize: typography.scale.base.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                             marginBottom: spacing.md,
@@ -328,7 +332,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                                     <Text
                                         style={{
                                             fontSize: typography.scale.base.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.primary,
                                         }}
@@ -390,7 +394,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                                         <Text
                                             style={{
                                                 fontSize: typography.scale.base.fontSize,
-                                                fontFamily: typography.fontDisplay,
+                                                fontFamily: typography.fontDisplayBold,
                                                 fontWeight: typography.weights.bold,
                                                 color: colors.accent,
                                                 marginTop: spacing.xs,
@@ -411,7 +415,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                                     <Text
                                         style={{
                                             fontSize: typography.scale.xs.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.accent,
                                         }}
@@ -435,7 +439,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                     <Text
                         style={{
                             fontSize: typography.scale.base.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                             marginBottom: spacing.md,
@@ -505,7 +509,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                                             <Text
                                                 style={{
                                                     fontSize: typography.scale.base.fontSize,
-                                                    fontFamily: typography.fontDisplay,
+                                                    fontFamily: typography.fontDisplayBold,
                                                     fontWeight: typography.weights.bold,
                                                     color: colors.success,
                                                 }}
@@ -541,7 +545,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                                             <Text
                                                 style={{
                                                     fontSize: typography.scale.base.fontSize,
-                                                    fontFamily: typography.fontDisplay,
+                                                    fontFamily: typography.fontDisplayBold,
                                                     fontWeight: typography.weights.bold,
                                                     color: colors.warning,
                                                 }}
@@ -565,7 +569,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                                             <Text
                                                 style={{
                                                     fontSize: typography.scale.base.fontSize,
-                                                    fontFamily: typography.fontDisplay,
+                                                    fontFamily: typography.fontDisplayBold,
                                                     fontWeight: typography.weights.bold,
                                                     color: colors.textPrimary,
                                                 }}
@@ -607,7 +611,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                     <Text
                         style={{
                             fontSize: typography.scale.base.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                             marginBottom: spacing.md,
@@ -657,7 +661,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                                             <Text
                                                 style={{
                                                     fontSize: typography.scale.sm.fontSize,
-                                                    fontFamily: typography.fontBody,
+                                                    fontFamily: typography.fontBodySemibold,
                                                     fontWeight: typography.weights.semibold,
                                                     color: colors.textPrimary,
                                                 }}
@@ -725,7 +729,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                                             <Text
                                                 style={{
                                                     fontSize: typography.scale.sm.fontSize,
-                                                    fontFamily: typography.fontBody,
+                                                    fontFamily: typography.fontBodySemibold,
                                                     fontWeight: typography.weights.semibold,
                                                     color: colors.textPrimary,
                                                 }}
@@ -793,7 +797,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                                             <Text
                                                 style={{
                                                     fontSize: typography.scale.sm.fontSize,
-                                                    fontFamily: typography.fontBody,
+                                                    fontFamily: typography.fontBodySemibold,
                                                     fontWeight: typography.weights.semibold,
                                                     color: colors.textPrimary,
                                                 }}
@@ -861,7 +865,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                                             <Text
                                                 style={{
                                                     fontSize: typography.scale.sm.fontSize,
-                                                    fontFamily: typography.fontBody,
+                                                    fontFamily: typography.fontBodySemibold,
                                                     fontWeight: typography.weights.semibold,
                                                     color: colors.textPrimary,
                                                 }}
@@ -929,7 +933,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                                             <Text
                                                 style={{
                                                     fontSize: typography.scale.sm.fontSize,
-                                                    fontFamily: typography.fontBody,
+                                                    fontFamily: typography.fontBodySemibold,
                                                     fontWeight: typography.weights.semibold,
                                                     color: colors.textPrimary,
                                                 }}
@@ -997,7 +1001,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                                             <Text
                                                 style={{
                                                     fontSize: typography.scale.sm.fontSize,
-                                                    fontFamily: typography.fontBody,
+                                                    fontFamily: typography.fontBodySemibold,
                                                     fontWeight: typography.weights.semibold,
                                                     color: colors.textPrimary,
                                                 }}
@@ -1026,6 +1030,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                         </TouchableOpacity>
                     </View>
                 </Animated.View>
+
+                {/* Government disclaimer (Google Play Misleading Claims policy) */}
+                <View style={{ paddingHorizontal: spacing.base, paddingTop: spacing.lg }}>
+                    <GovernmentDisclaimer />
+                </View>
 
                 {/* Logout Button */}
                 <Animated.View

@@ -86,7 +86,7 @@ export const ExamCategoryCard: React.FC<ExamCategoryCardProps> = ({
                 <Text
                     style={{
                         fontSize: typography.scale.lg.fontSize,
-                        fontFamily: typography.fontDisplay,
+                        fontFamily: typography.fontDisplayBold,
                         fontWeight: typography.weights.bold,
                         color: colors.textPrimary,
                         marginBottom: spacing.sm,

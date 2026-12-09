@@ -1,50 +1,84 @@
+// Deep-indigo design palette.
+// Token names are unchanged so every existing screen picks up the new look.
 export const colors = {
-    // Primary
-    primary: '#0F7B6C',
-    primaryLight: '#E6F4F1',
-    primaryDark: '#085C50',
+    // Primary (indigo)
+    primary: '#4F46E5',
+    primaryLight: '#EEF2FF',
+    primaryDark: '#3730A3',
 
-    // Accent
+    // Accent (amber — CTAs, streaks, highlights)
     accent: '#F59E0B',
     accentLight: '#FEF3C7',
 
-    // Semantic
-    success: '#10B981',
+    // Semantic (slightly deeper tones for legible text on light tints)
+    success: '#059669',
     successLight: '#D1FAE5',
-    danger: '#EF4444',
+    danger: '#DC2626',
     dangerLight: '#FEE2E2',
-    warning: '#F59E0B',
+    warning: '#D97706',
     warningLight: '#FEF3C7',
-    info: '#3B82F6',
+    info: '#2563EB',
     infoLight: '#DBEAFE',
 
-    // Background & Surface
-    background: '#F8F7F4',
+    // Background & Surface (cool neutrals)
+    background: '#F5F6FA',
     surface: '#FFFFFF',
-    surfaceAlt: '#F1EFE8',
+    surfaceAlt: '#EEF0F6',
 
     // Border
-    border: '#E5E3DC',
-    borderStrong: '#C9C7BF',
+    border: '#E5E7EB',
+    borderStrong: '#CBD5E1',
 
     // Text
-    textPrimary: '#1A1A18',
-    textSecondary: '#5C5B56',
-    textTertiary: '#9B9A95',
+    textPrimary: '#111827',
+    textSecondary: '#4B5563',
+    textTertiary: '#9CA3AF',
     textInverse: '#FFFFFF',
 
     // Question States
-    correct: '#10B981',
-    incorrect: '#EF4444',
-    unanswered: '#9B9A95',
-    selected: '#0F7B6C',
+    correct: '#059669',
+    incorrect: '#DC2626',
+    unanswered: '#9CA3AF',
+    selected: '#4F46E5',
 
     // Additional
-    overlay: 'rgba(0, 0, 0, 0.5)',
-    shadow: '#000000',
+    overlay: 'rgba(17, 24, 39, 0.55)',
+    shadow: '#1E1B4B',
 
     // Aliases (map legacy names onto canonical palette)
-    error: '#EF4444',
+    error: '#DC2626',
     errorLight: '#FEE2E2',
-    secondary: '#5C5B56',
+    secondary: '#4B5563',
+};
+
+// Gradient presets (used by headers / hero banners)
+export const gradients = {
+    primary: ['#4338CA', '#6366F1'] as const,
+    hero: ['#312E81', '#4F46E5', '#7C3AED'] as const,
+    soft: ['#EEF2FF', '#F5F6FA'] as const,
+};
+
+// Elevation presets — soft, indigo-tinted shadows
+export const shadows = {
+    sm: {
+        shadowColor: '#1E1B4B',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.06,
+        shadowRadius: 3,
+        elevation: 1,
+    },
+    md: {
+        shadowColor: '#1E1B4B',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.08,
+        shadowRadius: 12,
+        elevation: 3,
+    },
+    lg: {
+        shadowColor: '#1E1B4B',
+        shadowOffset: { width: 0, height: 10 },
+        shadowOpacity: 0.12,
+        shadowRadius: 24,
+        elevation: 8,
+    },
 };

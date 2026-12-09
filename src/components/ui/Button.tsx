@@ -13,7 +13,7 @@ import Animated, {
     withSpring,
 } from 'react-native-reanimated';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { colors } from '../../theme/colors';
+import { colors, shadows } from '../../theme/colors';
 import { typography, springConfig } from '../../theme/typography';
 import { spacing } from '../../theme/spacing';
 
@@ -74,11 +74,11 @@ const getSizeStyles = (
     const size = normalizeSize(rawSize);
     switch (size) {
         case 'sm':
-            return { height: 36, paddingHorizontal: 12, fontSize: 13 };
+            return { height: 38, paddingHorizontal: 14, fontSize: 13 };
         case 'md':
-            return { height: 48, paddingHorizontal: 16, fontSize: 15 };
+            return { height: 50, paddingHorizontal: 18, fontSize: 15 };
         case 'lg':
-            return { height: 56, paddingHorizontal: 20, fontSize: 17 };
+            return { height: 56, paddingHorizontal: 22, fontSize: 16 };
         default:
             return { height: 48, paddingHorizontal: 16, fontSize: 15 };
     }
@@ -132,11 +132,15 @@ export const Button: React.FC<ButtonProps> = ({
                     backgroundColor: variantStyles.bgColor,
                     borderColor: variantStyles.borderColor,
                     borderWidth: variantStyles.borderWidth,
-                    borderRadius: spacing.borderRadius.md,
+                    borderRadius: spacing.borderRadius.lg,
                     justifyContent: 'center',
                     alignItems: 'center',
                     flexDirection: 'row',
-                    opacity: isDisabledOrLoading ? 0.6 : 1,
+                    opacity: isDisabledOrLoading ? 0.55 : 1,
+                    // Soft coloured glow on solid buttons
+                    ...((variant === 'primary' || variant === 'danger') && !isDisabledOrLoading
+                        ? { ...shadows.md, shadowColor: variantStyles.bgColor, shadowOpacity: 0.28 }
+                        : null),
                     width: fullWidth ? '100%' : 'auto',
                     minWidth: 44,
                 },
@@ -165,8 +169,9 @@ export const Button: React.FC<ButtonProps> = ({
                         style={{
                             color: variantStyles.textColor,
                             fontSize: sizeStyles.fontSize,
-                            fontFamily: typography.fontBody,
-                            fontWeight: typography.weights.semibold,
+                            fontFamily: typography.fontBodyBold,
+                            fontWeight: typography.weights.bold,
+                            letterSpacing: 0.2,
                         }}
                     >
                         {label ?? title ?? ''}

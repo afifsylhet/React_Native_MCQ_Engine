@@ -264,7 +264,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                             marginBottom: spacing.sm,
@@ -292,7 +292,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                 <Text
                                     style={{
                                         fontSize: typography.scale.sm.fontSize,
-                                        fontFamily: typography.fontBody,
+                                        fontFamily: typography.fontBodySemibold,
                                         fontWeight: typography.weights.semibold,
                                         color: colors.textPrimary,
                                         marginBottom: spacing.md,
@@ -316,7 +316,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.sm.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                         }}
@@ -365,7 +365,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                                 <Text
                                                     style={{
                                                         fontSize: typography.scale.base.fontSize,
-                                                        fontFamily: typography.fontBody,
+                                                        fontFamily: typography.fontBodySemibold,
                                                         fontWeight: typography.weights.semibold,
                                                         color: selectedSubject ? colors.textPrimary : colors.textSecondary,
                                                     }}
@@ -435,7 +435,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.sm.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                         }}
@@ -575,7 +575,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.sm.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                             marginBottom: spacing.xs,
@@ -598,7 +598,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                 <Text
                                     style={{
                                         fontSize: typography.scale.lg.fontSize,
-                                        fontFamily: typography.fontDisplay,
+                                        fontFamily: typography.fontDisplayBold,
                                         fontWeight: typography.weights.bold,
                                         color: colors.primary,
                                     }}
@@ -635,7 +635,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                         <Text
                                             style={{
                                                 fontSize: typography.scale.xs.fontSize,
-                                                fontFamily: typography.fontBody,
+                                                fontFamily: typography.fontBodySemibold,
                                                 fontWeight: typography.weights.semibold,
                                                 color:
                                                     questionCount === count
@@ -665,7 +665,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.sm.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                             marginBottom: spacing.xs,
@@ -698,7 +698,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.lg.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.primary,
                                         }}
@@ -738,7 +738,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.xs.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                         }}
@@ -765,7 +765,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.xs.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                         }}
@@ -793,7 +793,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                         <Text
                                             style={{
                                                 fontSize: typography.scale.xs.fontSize,
-                                                fontFamily: typography.fontBody,
+                                                fontFamily: typography.fontBodySemibold,
                                                 fontWeight: typography.weights.semibold,
                                                 color: colors.textPrimary,
                                                 maxWidth: '60%',
@@ -825,7 +825,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                         <Text
                                             style={{
                                                 fontSize: typography.scale.xs.fontSize,
-                                                fontFamily: typography.fontBody,
+                                                fontFamily: typography.fontBodySemibold,
                                                 fontWeight: typography.weights.semibold,
                                                 color: colors.textPrimary,
                                             }}
@@ -853,7 +853,7 @@ export const ExamConfigScreen: React.FC<ExamConfigScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.xs.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                         }}

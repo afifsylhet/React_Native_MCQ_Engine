@@ -6,6 +6,10 @@ import {
     ActivityIndicator,
     Alert,
     TouchableOpacity,
+    Modal,
+    TextInput,
+    KeyboardAvoidingView,
+    Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -15,6 +19,7 @@ import { spacing } from '../../theme/spacing';
 import { adminApi } from '../../api/admin.api';
 import { AdminStackScreenProps } from '../../navigation/types';
 import Toast from 'react-native-toast-message';
+import { useAuthStore } from '../../store/auth.store';
 
 type AdminPlanId = 'quarterly' | 'half_yearly';
 const PLAN_LABEL: Record<AdminPlanId, string> = {
@@ -117,6 +122,9 @@ export const UserDetailScreen: React.FC<AdminStackScreenProps<'UserDetail'>> = (
     const queryClient = useQueryClient();
     const [userStatus, setUserStatus] = useState<'active' | 'inactive' | null>(null);
     const [selectedPlan, setSelectedPlan] = useState<AdminPlanId>('quarterly');
+    const [deleteModalVisible, setDeleteModalVisible] = useState(false);
+    const [deleteConfirmText, setDeleteConfirmText] = useState('');
+    const currentAdmin = useAuthStore((s) => s.user);
 
     // Fetch user data
     const { data: userData, isLoading } = useQuery({
@@ -261,7 +269,69 @@ export const UserDetailScreen: React.FC<AdminStackScreenProps<'UserDetail'>> = (
         },
     });
 
+    const deleteMutation = useMutation({
+        mutationFn: () => adminApi.deleteUser(resolvedUserId!),
+        onSuccess: () => {
+            setDeleteModalVisible(false);
+            setDeleteConfirmText('');
+            Toast.show({
+                type: 'success',
+                text1: 'সফল',
+                text2: 'ইউজার অ্যাকাউন্ট স্থায়ীভাবে মুছে ফেলা হয়েছে',
+            });
+            queryClient.removeQueries({ queryKey: ['admin-user', userId || email] });
+            queryClient.removeQueries({ queryKey: ['admin-user-invoices', resolvedUserId] });
+            queryClient.invalidateQueries({ queryKey: ['admin-users'] });
+            queryClient.invalidateQueries({ queryKey: ['admin-active-subscriptions'] });
+            navigation.goBack();
+        },
+        onError: (error: any) => {
+            Toast.show({
+                type: 'error',
+                text1: 'ত্রুটি',
+                text2: error.response?.data?.error?.message || 'ইউজার মুছে ফেলা যায়নি',
+            });
+        },
+    });
+
     const isActive = user?.isActive && userStatus !== 'inactive';
+    const isSelf =
+        !!currentAdmin &&
+        !!resolvedUserId &&
+        (currentAdmin._id || currentAdmin.id) === resolvedUserId;
+    const deleteConfirmMatches =
+        deleteConfirmText.trim().toLowerCase() === (user?.email || '').toLowerCase();
+
+    // Step 1 of the warning: explain exactly what will be lost.
+    const handleDelete = () => {
+        Alert.alert(
+            '⚠️ অ্যাকাউন্ট স্থায়ীভাবে মুছবেন?',
+            `${user?.fullName}-এর অ্যাকাউন্ট এবং তার সব তথ্য স্থায়ীভাবে মুছে যাবে:\n\n` +
+                '• প্রোফাইল ও লগইন\n' +
+                '• সব পরীক্ষার ফলাফল ও ইতিহাস\n' +
+                '• সব সাবস্ক্রিপশন ও পেমেন্ট রেকর্ড\n' +
+                '• নোটিফিকেশন ও লিডারবোর্ড র‍্যাংক\n\n' +
+                'এই কাজ আর ফিরিয়ে আনা যাবে না। শুধু অ্যাক্সেস বন্ধ করতে চাইলে "নিষ্ক্রিয় করুন" ব্যবহার করুন।',
+            [
+                { text: 'বাতিল', style: 'cancel' },
+                {
+                    text: 'এগিয়ে যান',
+                    style: 'destructive',
+                    onPress: () => {
+                        setDeleteConfirmText('');
+                        setDeleteModalVisible(true);
+                    },
+                },
+            ]
+        );
+    };
+
+    // Step 2 of the warning: the admin must type the user's email.
+    const closeDeleteModal = () => {
+        if (deleteMutation.isPending) return;
+        setDeleteModalVisible(false);
+        setDeleteConfirmText('');
+    };
 
     const handleDeactivate = () => {
         Alert.alert(
@@ -609,7 +679,92 @@ export const UserDetailScreen: React.FC<AdminStackScreenProps<'UserDetail'>> = (
                         ইউজার নিষ্ক্রিয় করলে তিনি অ্যাপে আর প্রবেশ করতে পারবেন না। পরে আবার সক্রিয় করা যাবে।
                     </Text>
                 </View>
+
+                {/* Danger Zone — permanent delete */}
+                {!isSelf && (
+                    <View style={styles.dangerZone}>
+                        <Text variant="md" weight="semibold" color="danger">
+                            ডেঞ্জার জোন
+                        </Text>
+                        <Text variant="xs" color="textSecondary" style={styles.warningText}>
+                            অ্যাকাউন্ট মুছে ফেললে এই ইউজারের সব তথ্য (পরীক্ষার ফলাফল, সাবস্ক্রিপশন, নোটিফিকেশন) স্থায়ীভাবে মুছে যাবে। এটি আর ফিরিয়ে আনা যাবে না।
+                        </Text>
+                        <TouchableOpacity
+                            style={styles.deleteButton}
+                            onPress={handleDelete}
+                            disabled={deleteMutation.isPending}
+                            activeOpacity={0.8}
+                        >
+                            <Text variant="md" weight="semibold" color="danger">
+                                অ্যাকাউন্ট স্থায়ীভাবে মুছুন
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
+                )}
             </ScrollView>
+
+            <Modal
+                visible={deleteModalVisible}
+                transparent
+                animationType="fade"
+                onRequestClose={closeDeleteModal}
+            >
+                <KeyboardAvoidingView
+                    style={styles.modalBackdrop}
+                    behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+                >
+                    <View style={styles.modalCard}>
+                        <Text variant="lg" weight="bold" color="danger">
+                            চূড়ান্ত নিশ্চিতকরণ
+                        </Text>
+                        <Text variant="sm" color="textSecondary" style={styles.modalBody}>
+                            নিশ্চিত করতে নিচে এই ইউজারের ইমেইল টাইপ করুন:
+                        </Text>
+                        <Text variant="sm" weight="semibold" color="textPrimary" selectable>
+                            {user.email}
+                        </Text>
+                        <TextInput
+                            style={styles.modalInput}
+                            value={deleteConfirmText}
+                            onChangeText={setDeleteConfirmText}
+                            placeholder="ইমেইল টাইপ করুন"
+                            placeholderTextColor={colors.textSecondary}
+                            autoCapitalize="none"
+                            autoCorrect={false}
+                            keyboardType="email-address"
+                            editable={!deleteMutation.isPending}
+                        />
+                        <View style={styles.modalActions}>
+                            <TouchableOpacity
+                                style={[styles.modalButton, styles.modalCancel]}
+                                onPress={closeDeleteModal}
+                                disabled={deleteMutation.isPending}
+                            >
+                                <Text variant="md" weight="semibold" color="textPrimary">
+                                    বাতিল
+                                </Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity
+                                style={[
+                                    styles.modalButton,
+                                    { backgroundColor: colors.danger },
+                                    (!deleteConfirmMatches || deleteMutation.isPending) && styles.modalButtonDisabled,
+                                ]}
+                                onPress={() => deleteMutation.mutate()}
+                                disabled={!deleteConfirmMatches || deleteMutation.isPending}
+                            >
+                                {deleteMutation.isPending ? (
+                                    <ActivityIndicator size="small" color={colors.textInverse} />
+                                ) : (
+                                    <Text variant="md" weight="semibold" color="textInverse">
+                                        স্থায়ীভাবে মুছুন
+                                    </Text>
+                                )}
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </KeyboardAvoidingView>
+            </Modal>
         </SafeAreaView>
     );
 };
@@ -753,6 +908,71 @@ const styles = StyleSheet.create({
     warningText: {
         marginTop: 6,
         lineHeight: 18,
+    },
+    dangerZone: {
+        backgroundColor: colors.dangerLight,
+        borderRadius: 12,
+        padding: 16,
+        borderWidth: 1,
+        borderColor: colors.danger,
+        marginBottom: 32,
+    },
+    deleteButton: {
+        marginTop: 12,
+        borderRadius: 12,
+        paddingVertical: 14,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderWidth: 1.5,
+        borderColor: colors.danger,
+        backgroundColor: colors.surface,
+    },
+    modalBackdrop: {
+        flex: 1,
+        backgroundColor: 'rgba(0,0,0,0.5)',
+        justifyContent: 'center',
+        padding: 24,
+    },
+    modalCard: {
+        backgroundColor: colors.surface,
+        borderRadius: 16,
+        padding: 20,
+    },
+    modalBody: {
+        marginTop: 8,
+        marginBottom: 6,
+        lineHeight: 20,
+    },
+    modalInput: {
+        marginTop: 12,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 10,
+        paddingHorizontal: 12,
+        paddingVertical: 10,
+        fontSize: 15,
+        color: colors.textPrimary,
+        backgroundColor: colors.background,
+    },
+    modalActions: {
+        flexDirection: 'row',
+        gap: 12,
+        marginTop: 20,
+    },
+    modalButton: {
+        flex: 1,
+        borderRadius: 10,
+        paddingVertical: 12,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    modalCancel: {
+        backgroundColor: colors.background,
+        borderWidth: 1,
+        borderColor: colors.border,
+    },
+    modalButtonDisabled: {
+        opacity: 0.4,
     },
 });
 

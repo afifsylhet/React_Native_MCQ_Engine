@@ -6,9 +6,12 @@ import {
     FlatList,
     TouchableOpacity,
     TextInput,
+    Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery } from '@tanstack/react-query';
+import { File, Paths } from 'expo-file-system';
+import * as Sharing from 'expo-sharing';
 import Text from '../../components/ui/Text';
 import { colors } from '../../theme/colors';
 import { spacing } from '../../theme/spacing';
@@ -204,6 +207,37 @@ export const UserManagementScreen: React.FC<AdminStackScreenProps<'UserManagemen
         }
     }, [page, pagination]);
 
+    const [isExporting, setIsExporting] = useState(false);
+
+    const handleExportCsv = useCallback(async () => {
+        if (isExporting) return;
+        setIsExporting(true);
+        try {
+            const csv = await adminApi.exportUsersCsv();
+            const date = new Date().toISOString().slice(0, 10);
+            const file = new File(Paths.cache, `users-${date}.csv`);
+            file.create({ overwrite: true });
+            file.write(csv);
+
+            if (await Sharing.isAvailableAsync()) {
+                await Sharing.shareAsync(file.uri, {
+                    mimeType: 'text/csv',
+                    dialogTitle: 'ইউজার তালিকা (CSV)',
+                    UTI: 'public.comma-separated-values-text',
+                });
+            } else {
+                Alert.alert('সংরক্ষিত হয়েছে', `ফাইল: ${file.uri}`);
+            }
+        } catch (err) {
+            Alert.alert(
+                'ডাউনলোড ব্যর্থ',
+                err instanceof Error ? err.message : 'CSV ফাইল তৈরি করা যায়নি'
+            );
+        } finally {
+            setIsExporting(false);
+        }
+    }, [isExporting]);
+
     const handleUserPress = useCallback(
         (email: string, userId?: string) => {
             navigation.navigate('UserDetail', {
@@ -249,6 +283,21 @@ export const UserManagementScreen: React.FC<AdminStackScreenProps<'UserManagemen
                     autoCapitalize="none"
                     autoCorrect={false}
                 />
+
+                <TouchableOpacity
+                    style={[styles.exportButton, isExporting && styles.exportButtonDisabled]}
+                    onPress={handleExportCsv}
+                    disabled={isExporting}
+                    activeOpacity={0.8}
+                >
+                    {isExporting ? (
+                        <ActivityIndicator size="small" color={colors.textInverse} />
+                    ) : (
+                        <Text variant="sm" weight="semibold" color="textInverse">
+                            ⬇ সব ইউজার CSV ডাউনলোড
+                        </Text>
+                    )}
+                </TouchableOpacity>
 
                 <View style={styles.filterRow}>
                     {([
@@ -349,6 +398,17 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: colors.border,
     } as any,
+    exportButton: {
+        backgroundColor: colors.primary,
+        borderRadius: 8,
+        paddingVertical: 10,
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: 40,
+    },
+    exportButtonDisabled: {
+        opacity: 0.6,
+    },
     loadingContainer: {
         flex: 1,
         justifyContent: 'center',

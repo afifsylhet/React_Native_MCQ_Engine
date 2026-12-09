@@ -78,10 +78,11 @@ export const Input: React.FC<InputProps> = ({
             <Text
                 style={{
                     fontSize: typography.scale.sm.fontSize,
-                    fontFamily: typography.fontBody,
+                    fontFamily: typography.fontBodySemibold,
                     fontWeight: typography.weights.semibold,
                     color: colors.textPrimary,
-                    marginBottom: spacing.sm,
+                    marginBottom: spacing.sm - 2,
+                    marginLeft: 2,
                 }}
             >
                 {label}
@@ -93,11 +94,18 @@ export const Input: React.FC<InputProps> = ({
                         flexDirection: 'row',
                         alignItems: 'center',
                         height: multiline ? undefined : 52,
-                        borderRadius: spacing.borderRadius.md,
-                        borderWidth: error ? 2 : 1.5,
+                        borderRadius: spacing.borderRadius.lg,
+                        borderWidth: 1.5,
                         borderColor: error ? colors.danger : colors.border,
                         paddingHorizontal: spacing.base,
-                        backgroundColor: colors.surface,
+                        backgroundColor: isFocused ? colors.surface : '#F9FAFB',
+                        ...(isFocused && {
+                            shadowColor: colors.primary,
+                            shadowOffset: { width: 0, height: 2 },
+                            shadowOpacity: 0.12,
+                            shadowRadius: 8,
+                            elevation: 2,
+                        }),
                     },
                     animatedInputStyle,
                 ]}
@@ -158,7 +166,8 @@ export const Input: React.FC<InputProps> = ({
                         fontSize: typography.scale.xs.fontSize,
                         fontFamily: typography.fontBody,
                         color: colors.danger,
-                        marginTop: spacing.sm,
+                        marginTop: spacing.xs + 2,
+                        marginLeft: 2,
                     }}
                 >
                     {error}

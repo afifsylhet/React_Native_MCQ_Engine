@@ -142,7 +142,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                                 <Text
                                     style={{
                                         fontSize: typography.scale.sm.fontSize,
-                                        fontFamily: typography.fontDisplay,
+                                        fontFamily: typography.fontDisplayBold,
                                         fontWeight: typography.weights.bold,
                                         color: colors.textPrimary,
                                         flex: 1,
@@ -233,7 +233,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                         }}
@@ -248,7 +248,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale.xs.fontSize,
-                                    fontFamily: typography.fontBody,
+                                    fontFamily: typography.fontBodySemibold,
                                     fontWeight: typography.weights.semibold,
                                     color: colors.primary,
                                 }}
@@ -273,7 +273,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale.xs.fontSize,
-                                    fontFamily: typography.fontDisplay,
+                                    fontFamily: typography.fontDisplayBold,
                                     fontWeight: typography.weights.bold,
                                     color: colors.textTertiary,
                                     textTransform: 'uppercase',
@@ -308,7 +308,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
                         <Text
                             style={{
                                 fontSize: typography.scale.base.fontSize,
-                                fontFamily: typography.fontDisplay,
+                                fontFamily: typography.fontDisplayBold,
                                 fontWeight: typography.weights.bold,
                                 color: colors.textSecondary,
                             }}

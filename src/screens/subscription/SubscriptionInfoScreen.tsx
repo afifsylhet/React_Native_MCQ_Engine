@@ -43,8 +43,8 @@ const PLANS: PlanInfo[] = [
         exams25: 56,
         exams50: 28,
         exams100: 14,
-        color: '#3B82F6',
-        badgeColor: '#EFF6FF',
+        color: '#4F46E5',
+        badgeColor: '#EEF2FF',
     },
     {
         name: 'half_yearly',

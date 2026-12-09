@@ -134,7 +134,7 @@ export const ExamHubScreen: React.FC<ExamHubScreenProps> = ({ navigation }) => {
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                             marginBottom: spacing.md,
@@ -159,7 +159,7 @@ export const ExamHubScreen: React.FC<ExamHubScreenProps> = ({ navigation }) => {
                         <Text
                             style={{
                                 fontSize: typography.scale.sm.fontSize,
-                                fontFamily: typography.fontBody,
+                                fontFamily: typography.fontBodySemibold,
                                 fontWeight: typography.weights.semibold,
                                 color: colors.primary,
                             }}
@@ -185,7 +185,7 @@ export const ExamHubScreen: React.FC<ExamHubScreenProps> = ({ navigation }) => {
                             <Text
                                 style={{
                                     fontSize: typography.scale.sm.fontSize,
-                                    fontFamily: typography.fontBody,
+                                    fontFamily: typography.fontBodySemibold,
                                     fontWeight: typography.weights.semibold,
                                     color: colors.textSecondary,
                                 }}

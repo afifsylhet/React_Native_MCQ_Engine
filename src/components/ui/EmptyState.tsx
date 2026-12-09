@@ -33,19 +33,29 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
                 paddingHorizontal: spacing.base,
             }}
         >
-            <Animated.View entering={ZoomIn.delay(100)}>
+            <Animated.View
+                entering={ZoomIn.delay(100)}
+                style={{
+                    width: 104,
+                    height: 104,
+                    borderRadius: 52,
+                    backgroundColor: colors.primaryLight,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginBottom: spacing.lg,
+                }}
+            >
                 <MaterialCommunityIcons
                     name={icon as any}
-                    size={64}
-                    color={colors.textTertiary}
-                    style={{ marginBottom: spacing.lg }}
+                    size={52}
+                    color={colors.primary}
                 />
             </Animated.View>
 
             <Text
                 style={{
                     fontSize: typography.scale.lg.fontSize,
-                    fontFamily: typography.fontDisplay,
+                    fontFamily: typography.fontDisplaySemibold,
                     fontWeight: typography.weights.semibold,
                     color: colors.textPrimary,
                     marginBottom: spacing.sm,

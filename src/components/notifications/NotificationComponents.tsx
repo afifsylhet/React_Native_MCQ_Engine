@@ -42,7 +42,7 @@ export const NotificationBadge: React.FC<NotificationBadgeProps> = ({
             <Text
                 style={{
                     fontSize: 11,
-                    fontFamily: typography.fontDisplay,
+                    fontFamily: typography.fontDisplayBold,
                     fontWeight: typography.weights.bold,
                     color: colors.surface,
                 }}
@@ -135,7 +135,7 @@ export const NotificationToast: React.FC<NotificationToastProps> = ({
                 <Text
                     style={{
                         fontSize: typography.scale.sm.fontSize,
-                        fontFamily: typography.fontDisplay,
+                        fontFamily: typography.fontDisplayBold,
                         fontWeight: typography.weights.bold,
                         color: colors.textPrimary,
                     }}
@@ -175,7 +175,7 @@ export const NotificationToast: React.FC<NotificationToastProps> = ({
                         <Text
                             style={{
                                 fontSize: typography.scale.xs.fontSize,
-                                fontFamily: typography.fontDisplay,
+                                fontFamily: typography.fontDisplayBold,
                                 fontWeight: typography.weights.bold,
                                 color: typeColor,
                             }}
@@ -280,7 +280,7 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
                             style={{
                                 flex: 1,
                                 fontSize: typography.scale.sm.fontSize,
-                                fontFamily: typography.fontDisplay,
+                                fontFamily: typography.fontDisplayBold,
                                 fontWeight: typography.weights.bold,
                                 color: colors.textPrimary,
                             }}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, ViewStyle, StyleProp } from 'react-native';
-import { colors } from '../../theme/colors';
+import { colors, shadows } from '../../theme/colors';
 import { spacing } from '../../theme/spacing';
 
 export interface CardProps {
@@ -19,15 +19,11 @@ export const Card: React.FC<CardProps> = ({
             style={[
                 {
                     backgroundColor: colors.surface,
-                    borderRadius: spacing.borderRadius.lg,
+                    borderRadius: spacing.borderRadius.xl,
                     padding: spacing.base,
-                    ...(shadow && {
-                        shadowColor: colors.textPrimary,
-                        shadowOffset: { width: 0, height: 2 },
-                        shadowOpacity: 0.1,
-                        shadowRadius: 4,
-                        elevation: 3,
-                    }),
+                    borderWidth: 1,
+                    borderColor: 'rgba(229, 231, 235, 0.8)',
+                    ...(shadow && shadows.md),
                 },
                 style,
             ]}

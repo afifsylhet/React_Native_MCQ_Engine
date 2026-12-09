@@ -52,7 +52,7 @@ export const RecentActivityCard: React.FC<RecentActivityCardProps> = ({
                 <Text
                     style={{
                         fontSize: typography.scale.base.fontSize,
-                        fontFamily: typography.fontDisplay,
+                        fontFamily: typography.fontDisplayBold,
                         fontWeight: typography.weights.bold,
                         color: colors.textPrimary,
                     }}
@@ -63,7 +63,7 @@ export const RecentActivityCard: React.FC<RecentActivityCardProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale.sm.fontSize,
-                            fontFamily: typography.fontBody,
+                            fontFamily: typography.fontBodySemibold,
                             color: colors.primary,
                             fontWeight: typography.weights.semibold,
                         }}
@@ -148,7 +148,7 @@ const RecentActivityRow: React.FC<{
                     <Text
                         style={{
                             fontSize: typography.scale.sm.fontSize,
-                            fontFamily: typography.fontBody,
+                            fontFamily: typography.fontBodySemibold,
                             fontWeight: typography.weights.semibold,
                             color: colors.textPrimary,
                             marginBottom: spacing.xs,

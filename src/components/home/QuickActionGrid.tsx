@@ -13,7 +13,7 @@ import {
 } from 'react-native-reanimated';
 import Animated from 'react-native-reanimated';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { colors } from '../../theme/colors';
+import { colors, shadows } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 import { spacing } from '../../theme/spacing';
 
@@ -60,6 +60,10 @@ export const QuickActionGrid: React.FC<QuickActionGridProps> = ({
     );
 };
 
+// Soft tinted background for the icon chip (works for 6-digit hex colours)
+const tint = (color: string) =>
+    /^#[0-9A-Fa-f]{6}$/.test(color) ? `${color}1A` : colors.primaryLight;
+
 const QuickActionCard: React.FC<{
     item: QuickActionItem;
     index: number;
@@ -92,38 +96,55 @@ const QuickActionCard: React.FC<{
                 style={[
                     {
                         backgroundColor: colors.surface,
-                        borderRadius: spacing.borderRadius.lg,
-                        padding: spacing.md,
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        aspectRatio: 1,
-                        borderWidth: 1.5,
+                        borderRadius: spacing.borderRadius.xl,
+                        padding: spacing.base,
+                        minHeight: 128,
+                        justifyContent: 'space-between',
+                        borderWidth: 1,
                         borderColor: colors.border,
-                        ...(!pressed && {
-                            shadowColor: colors.textPrimary,
-                            shadowOffset: { width: 0, height: 2 },
-                            shadowOpacity: 0.1,
-                            shadowRadius: 4,
-                            elevation: 3,
-                        }),
-                        opacity: pressed ? 0.7 : 1,
+                        ...(!pressed && shadows.sm),
+                        opacity: pressed ? 0.85 : 1,
                     },
                     animatedStyle,
                 ]}
             >
-                <MaterialCommunityIcons
-                    name={item.icon as any}
-                    size={32}
-                    color={item.color}
-                    style={{ marginBottom: spacing.sm }}
-                />
+                <View
+                    style={{
+                        flexDirection: 'row',
+                        justifyContent: 'space-between',
+                        alignItems: 'flex-start',
+                    }}
+                >
+                    <View
+                        style={{
+                            width: 48,
+                            height: 48,
+                            borderRadius: spacing.borderRadius.md,
+                            backgroundColor: tint(item.color),
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                        }}
+                    >
+                        <MaterialCommunityIcons
+                            name={item.icon as any}
+                            size={26}
+                            color={item.color}
+                        />
+                    </View>
+                    <MaterialCommunityIcons
+                        name="arrow-top-right"
+                        size={18}
+                        color={colors.textTertiary}
+                    />
+                </View>
                 <Text
                     style={{
                         fontSize: typography.scale.sm.fontSize,
-                        fontFamily: typography.fontBody,
+                        lineHeight: typography.scale.sm.lineHeight,
+                        fontFamily: typography.fontBodySemibold,
                         fontWeight: typography.weights.semibold,
                         color: colors.textPrimary,
-                        textAlign: 'center',
+                        marginTop: spacing.md,
                     }}
                     numberOfLines={2}
                 >

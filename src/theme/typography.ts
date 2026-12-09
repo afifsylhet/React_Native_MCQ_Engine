@@ -2,6 +2,14 @@ export const typography = {
     fontDisplay: 'Sora_400Regular',
     fontBody: 'Nunito_400Regular',
 
+    // Weight-specific families (Android ignores fontWeight on single-weight
+    // custom fonts, so use these where a real bold/semibold face is wanted)
+    fontBodyMedium: 'Nunito_500Medium',
+    fontBodySemibold: 'Nunito_600SemiBold',
+    fontBodyBold: 'Nunito_700Bold',
+    fontDisplaySemibold: 'Sora_600SemiBold',
+    fontDisplayBold: 'Sora_700Bold',
+
     // Font sizes and line heights in points
     scale: {
         xs: { fontSize: 13, lineHeight: 18 },

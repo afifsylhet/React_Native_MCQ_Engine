@@ -156,7 +156,7 @@ export const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
                     <View
                         style={{
                             height: '100%',
-                            backgroundColor: '#3B82F6',
+                            backgroundColor: '#4F46E5',
                             width: `${progress}%`,
                         }}
                     />
@@ -178,7 +178,7 @@ export const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
                                 width: index === currentStep ? 32 : 8,
                                 height: 8,
                                 borderRadius: 4,
-                                backgroundColor: index === currentStep ? '#3B82F6' : '#D1D5DB',
+                                backgroundColor: index === currentStep ? '#4F46E5' : '#D1D5DB',
                             }}
                         />
                     ))}
@@ -188,7 +188,7 @@ export const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
                 <TouchableOpacity
                     onPress={handleNext}
                     style={{
-                        backgroundColor: '#3B82F6',
+                        backgroundColor: '#4F46E5',
                         paddingVertical: 14,
                         paddingHorizontal: 24,
                         borderRadius: 8,

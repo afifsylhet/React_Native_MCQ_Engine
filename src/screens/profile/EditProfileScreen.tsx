@@ -102,7 +102,7 @@ export const EditProfileScreen: React.FC<EditProfileScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                         }}
@@ -135,7 +135,7 @@ export const EditProfileScreen: React.FC<EditProfileScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale.sm.fontSize,
-                                    fontFamily: typography.fontBody,
+                                    fontFamily: typography.fontBodySemibold,
                                     fontWeight: typography.weights.semibold,
                                     color: colors.textSecondary,
                                     marginBottom: spacing.md,
@@ -198,7 +198,7 @@ export const EditProfileScreen: React.FC<EditProfileScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale.sm.fontSize,
-                                    fontFamily: typography.fontBody,
+                                    fontFamily: typography.fontBodySemibold,
                                     fontWeight: typography.weights.semibold,
                                     color: colors.textSecondary,
                                     marginBottom: spacing.md,
@@ -212,7 +212,7 @@ export const EditProfileScreen: React.FC<EditProfileScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.sm.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                             marginBottom: spacing.md,

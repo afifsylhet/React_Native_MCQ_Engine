@@ -37,7 +37,7 @@ export const DifficultySelector: React.FC<DifficultySelectorProps> = ({
             <Text
                 style={{
                     fontSize: typography.scale.sm.fontSize,
-                    fontFamily: typography.fontBody,
+                    fontFamily: typography.fontBodySemibold,
                     fontWeight: typography.weights.semibold,
                     color: colors.textPrimary,
                     marginBottom: spacing.md,
@@ -105,7 +105,7 @@ const DifficultySelectorItem: React.FC<{
                 <Text
                     style={{
                         fontSize: typography.scale.sm.fontSize,
-                        fontFamily: typography.fontBody,
+                        fontFamily: typography.fontBodySemibold,
                         fontWeight: typography.weights.semibold,
                         color: isSelected ? colors.textInverse : colors.textPrimary,
                     }}

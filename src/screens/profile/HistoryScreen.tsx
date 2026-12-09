@@ -89,7 +89,7 @@ export const HistoryScreen: React.FC<HistoryScreenProps> = ({ navigation }) => {
                                     <Text
                                         style={{
                                             fontSize: typography.scale.base.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.textPrimary,
                                             marginBottom: spacing.xs,
@@ -128,7 +128,7 @@ export const HistoryScreen: React.FC<HistoryScreenProps> = ({ navigation }) => {
                                     <Text
                                         style={{
                                             fontSize: typography.scale.lg.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: item.isPassed
                                                 ? colors.success
@@ -152,7 +152,7 @@ export const HistoryScreen: React.FC<HistoryScreenProps> = ({ navigation }) => {
                                     <Text
                                         style={{
                                             fontSize: typography.scale.lg.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.primary,
                                         }}
@@ -174,7 +174,7 @@ export const HistoryScreen: React.FC<HistoryScreenProps> = ({ navigation }) => {
                                     <Text
                                         style={{
                                             fontSize: typography.scale.lg.fontSize,
-                                            fontFamily: typography.fontDisplay,
+                                            fontFamily: typography.fontDisplayBold,
                                             fontWeight: typography.weights.bold,
                                             color: colors.accent,
                                         }}
@@ -260,7 +260,7 @@ export const HistoryScreen: React.FC<HistoryScreenProps> = ({ navigation }) => {
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                         }}
@@ -306,7 +306,7 @@ export const HistoryScreen: React.FC<HistoryScreenProps> = ({ navigation }) => {
                             <Text
                                 style={{
                                     fontSize: typography.scale.xs.fontSize,
-                                    fontFamily: typography.fontBody,
+                                    fontFamily: typography.fontBodySemibold,
                                     fontWeight: typography.weights.semibold,
                                     color:
                                         filterBy === filter

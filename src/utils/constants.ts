@@ -56,9 +56,9 @@ export const NOTIFICATION_TYPES = {
 } as const;
 
 export const NOTIFICATION_TYPE_COLORS: Record<string, string> = {
-    exam: '#0F7B6C',
+    exam: '#4F46E5',
     subscription: '#F59E0B',
-    system: '#3B82F6',
+    system: '#0EA5E9',
     performance: '#10B981',
     achievement: '#8B5CF6',
 };

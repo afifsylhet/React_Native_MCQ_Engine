@@ -28,7 +28,7 @@ export const RootNavigator = () => {
                     flex: 1,
                     justifyContent: 'center',
                     alignItems: 'center',
-                    backgroundColor: '#007AFF',
+                    backgroundColor: '#4F46E5',
                 }}
             >
                 <ActivityIndicator size="large" color="#FFFFFF" />

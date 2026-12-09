@@ -14,6 +14,7 @@ import Toast from 'react-native-toast-message';
 import { AuthStackParamList } from '../../navigation/types';
 import { useAuth } from '../../hooks/useAuth';
 import { formatApiError } from '../../utils/formatters';
+import { logHandledError } from '../../utils/networkError';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'OTPVerification'>;
 
@@ -74,7 +75,7 @@ export const OTPVerificationScreen: React.FC<Props> = ({ route, navigation }) =>
                 navigation.replace('Login');
             }
         } catch (error: any) {
-            console.error('[OTPVerificationScreen] Verification error:', error);
+            logHandledError('[OTPVerificationScreen] Verification error:', error);
             const message = formatApiError(error);
             setError(message);
             Toast.show({
@@ -114,7 +115,7 @@ export const OTPVerificationScreen: React.FC<Props> = ({ route, navigation }) =>
                 });
             }, 1000);
         } catch (error: any) {
-            console.error('[OTPVerificationScreen] Resend error:', error);
+            logHandledError('[OTPVerificationScreen] Resend error:', error);
             Toast.show({
                 type: 'error',
                 text1: 'পুনরায় পাঠানো যায়নি',
@@ -222,7 +223,7 @@ export const OTPVerificationScreen: React.FC<Props> = ({ route, navigation }) =>
                         onPress={handleVerifyOtp}
                         disabled={isLoading || !otp}
                         style={{
-                            backgroundColor: isLoading || !otp ? '#D1D5DB' : '#3B82F6',
+                            backgroundColor: isLoading || !otp ? '#D1D5DB' : '#4F46E5',
                             paddingVertical: 14,
                             paddingHorizontal: 24,
                             borderRadius: 8,
@@ -261,7 +262,7 @@ export const OTPVerificationScreen: React.FC<Props> = ({ route, navigation }) =>
                         >
                             <Text
                                 style={{
-                                    color: canResend ? '#3B82F6' : '#D1D5DB',
+                                    color: canResend ? '#4F46E5' : '#D1D5DB',
                                     fontSize: 14,
                                     fontWeight: '600',
                                 }}
@@ -283,7 +284,7 @@ export const OTPVerificationScreen: React.FC<Props> = ({ route, navigation }) =>
                 >
                     <Text
                         style={{
-                            color: '#3B82F6',
+                            color: '#4F46E5',
                             fontSize: 14,
                             fontWeight: '600',
                             textAlign: 'center',

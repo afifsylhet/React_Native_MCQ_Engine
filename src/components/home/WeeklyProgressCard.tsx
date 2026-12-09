@@ -5,7 +5,8 @@ import Animated, {
     useSharedValue,
     withTiming,
 } from 'react-native-reanimated';
-import CircularProgressIndicatorRaw from 'react-native-circular-progress-indicator';
+// The "WithChild" variant renders the custom centre label passed as children
+import { CircularProgressWithChild as CircularProgressIndicatorRaw } from 'react-native-circular-progress-indicator';
 const CircularProgressIndicator = CircularProgressIndicatorRaw as any;
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
@@ -51,20 +52,34 @@ export const WeeklyProgressCard: React.FC<WeeklyProgressCardProps> = ({
                     paddingVertical: spacing.lg,
                 }}
             >
+                {/* Ring + centred label overlay (label laid out by us, not the library) */}
+                <View style={{ width: 128, height: 128 }}>
                 <CircularProgressIndicator
                     value={scorePercent}
-                    radius={60}
-                    strokeWidth={8}
-                    progressValueColor={colors.textPrimary}
+                    radius={64}
+                    activeStrokeWidth={12}
+                    inActiveStrokeWidth={12}
                     activeStrokeColor={colors.primary}
-                    inactiveStrokeColor={colors.primaryLight}
+                    activeStrokeSecondaryColor="#8B5CF6"
+                    inActiveStrokeColor={colors.primaryLight}
                     duration={1200}
-                >
-                    <View style={{ alignItems: 'center' }}>
+                />
+                    <View
+                        pointerEvents="none"
+                        style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                        }}
+                    >
                         <Text
                             style={{
-                                fontSize: typography.scale['2xl'].fontSize,
-                                fontFamily: typography.fontDisplay,
+                                fontSize: typography.scale.xl.fontSize,
+                                fontFamily: typography.fontDisplayBold,
                                 fontWeight: typography.weights.bold,
                                 color: colors.primary,
                             }}
@@ -76,13 +91,13 @@ export const WeeklyProgressCard: React.FC<WeeklyProgressCardProps> = ({
                                 fontSize: typography.scale.xs.fontSize,
                                 fontFamily: typography.fontBody,
                                 color: colors.textSecondary,
-                                marginTop: spacing.xs,
+                                marginTop: 2,
                             }}
                         >
                             সাপ্তাহিক স্কোর
                         </Text>
                     </View>
-                </CircularProgressIndicator>
+                </View>
             </View>
 
             <View
@@ -108,7 +123,7 @@ export const WeeklyProgressCard: React.FC<WeeklyProgressCardProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale.base.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.primary,
                         }}
@@ -131,7 +146,7 @@ export const WeeklyProgressCard: React.FC<WeeklyProgressCardProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale.base.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.primary,
                         }}
@@ -154,7 +169,7 @@ export const WeeklyProgressCard: React.FC<WeeklyProgressCardProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale.base.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.success,
                         }}

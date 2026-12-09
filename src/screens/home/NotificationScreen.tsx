@@ -248,7 +248,7 @@ export const NotificationScreen: React.FC<NotificationScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale.lg.fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                         }}
@@ -259,7 +259,7 @@ export const NotificationScreen: React.FC<NotificationScreenProps> = ({
                         <Text
                             style={{
                                 fontSize: typography.scale.sm.fontSize,
-                                fontFamily: typography.fontBody,
+                                fontFamily: typography.fontBodySemibold,
                                 color: colors.primary,
                                 fontWeight: typography.weights.semibold,
                             }}

@@ -146,7 +146,7 @@ export const ChangePasswordScreen: React.FC<ChangePasswordScreenProps> = ({
                     <Text
                         style={{
                             fontSize: typography.scale['2xl'].fontSize,
-                            fontFamily: typography.fontDisplay,
+                            fontFamily: typography.fontDisplayBold,
                             fontWeight: typography.weights.bold,
                             color: colors.textPrimary,
                         }}
@@ -211,7 +211,7 @@ export const ChangePasswordScreen: React.FC<ChangePasswordScreenProps> = ({
                             <Text
                                 style={{
                                     fontSize: typography.scale.xs.fontSize,
-                                    fontFamily: typography.fontBody,
+                                    fontFamily: typography.fontBodySemibold,
                                     fontWeight: typography.weights.semibold,
                                     color: colors.primary,
                                     marginBottom: spacing.base,

@@ -30,6 +30,7 @@ export interface RegisterPayload {
     phoneNumber: string;
     studentType: StudentType;
     examType: ExamType;
+    homeDistrict: string;
 }
 
 export interface RegisterResponse {

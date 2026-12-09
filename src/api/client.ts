@@ -71,7 +71,11 @@ apiClient.interceptors.request.use(
             if (__DEV__) {
                 console.log(
                     `[API] ${config.method?.toUpperCase()} ${config.url}`,
-                    config.data ? `Data: ${JSON.stringify(config.data).substring(0, 100)}` : ''
+                    config.data
+                        ? `Data: ${JSON.stringify(config.data, (key, value) =>
+                              /pass(word)?|otp|token|secret/i.test(key) ? '***' : value
+                          ).substring(0, 100)}`
+                        : ''
                 );
             }
         } catch (error) {
@@ -111,15 +115,24 @@ apiClient.interceptors.response.use(
         return response;
     },
     async (error) => {
-        // Log API errors for debugging
-        console.error(
-            '[API Error]',
-            error.config?.url,
-            'Status:',
-            error.response?.status,
-            'Message:',
-            error.message
-        );
+        // Log API errors for debugging. 4xx responses (wrong password, validation,
+        // expired token, …) are expected and handled by the UI, so they are logged
+        // quietly; only server errors / network failures surface as console errors.
+        const status: number | undefined = error.response?.status;
+        if (status !== undefined && status >= 400 && status < 500) {
+            if (__DEV__) {
+                console.log(`[API] ${status} from ${error.config?.url}: ${error.message}`);
+            }
+        } else {
+            console.error(
+                '[API Error]',
+                error.config?.url,
+                'Status:',
+                status,
+                'Message:',
+                error.message
+            );
+        }
 
         // Handle network errors first - show alert and reject
         if (isNetworkError(error)) {

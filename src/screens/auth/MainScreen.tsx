@@ -14,6 +14,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import Animated, { FadeInDown, FadeInUp, ZoomIn, withRepeat, withTiming, useSharedValue, useAnimatedStyle, Easing } from 'react-native-reanimated';
 import { AuthStackParamList } from '../../navigation/types';
+import { GovernmentDisclaimer } from '../../components/ui/GovernmentDisclaimer';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Main'>;
 
@@ -105,7 +106,7 @@ export const MainScreen: React.FC<Props> = ({ navigation }) => {
     return (
         <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
             <LinearGradient
-                colors={['#E8FBFF', '#F3F8FF', '#FFFFFF']}
+                colors={['#EEF2FF', '#F5F5FF', '#FFFFFF']}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.pageGradient}
@@ -113,7 +114,7 @@ export const MainScreen: React.FC<Props> = ({ navigation }) => {
                 <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
                     <Animated.View entering={FadeInDown.delay(0)}>
                         <LinearGradient
-                            colors={['#0E7490', '#2563EB']}
+                            colors={['#4338CA', '#4F46E5']}
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 1 }}
                             style={styles.hero}
@@ -164,7 +165,7 @@ export const MainScreen: React.FC<Props> = ({ navigation }) => {
                                                 <MaterialCommunityIcons
                                                     name={item.icon}
                                                     size={22}
-                                                    color={isAdmission ? '#2563EB' : '#0E7490'}
+                                                    color={isAdmission ? '#4F46E5' : '#7C3AED'}
                                                 />
                                             </View>
                                             <Text style={styles.cardTitle}>{item.title}</Text>
@@ -173,15 +174,15 @@ export const MainScreen: React.FC<Props> = ({ navigation }) => {
                                                     styles.badge,
                                                     {
                                                         backgroundColor: isAdmission
-                                                            ? '#DBEAFE'
-                                                            : '#CCFBF1',
+                                                            ? '#E0E7FF'
+                                                            : '#EDE9FE',
                                                     },
                                                 ]}
                                             >
                                                 <Text
                                                     style={[
                                                         styles.badgeText,
-                                                        { color: isAdmission ? '#1D4ED8' : '#0F766E' },
+                                                        { color: isAdmission ? '#3730A3' : '#6D28D9' },
                                                     ]}
                                                 >
                                                     {isAdmission ? 'ভর্তি' : 'লাইসেন্স'}
@@ -200,7 +201,7 @@ export const MainScreen: React.FC<Props> = ({ navigation }) => {
                         entering={FadeInDown.delay(400)}
                     >
                         <View style={styles.instructionsHeaderRow}>
-                            <MaterialCommunityIcons name="information-outline" size={20} color="#0E7490" />
+                            <MaterialCommunityIcons name="information-outline" size={20} color="#4338CA" />
                             <Text style={styles.instructionsTitle}>অ্যাপ কীভাবে ব্যবহার করবেন</Text>
                         </View>
                         {usageSteps.map((step, index) => (
@@ -235,19 +236,20 @@ export const MainScreen: React.FC<Props> = ({ navigation }) => {
                         </View>
                     </Animated.View>
 
-                    <Animated.View
-                        style={ctaAnimatedStyle}
-                        entering={FadeInUp.delay(600)}
-                    >
-                        <Pressable
-                            style={({ pressed }) => [styles.ctaButton, pressed && styles.ctaPressed]}
-                            onPress={() => setChooserOpen(true)}
-                        >
-                            <Text style={styles.ctaText}>অনুশীলন শুরু করুন</Text>
-                        </Pressable>
+                    {/* Entering animation on the wrapper so it doesn't clash with the pulse transform */}
+                    <Animated.View entering={FadeInUp.delay(600)}>
+                        <Animated.View style={ctaAnimatedStyle}>
+                            <Pressable
+                                style={({ pressed }) => [styles.ctaButton, pressed && styles.ctaPressed]}
+                                onPress={() => setChooserOpen(true)}
+                            >
+                                <Text style={styles.ctaText}>অনুশীলন শুরু করুন</Text>
+                            </Pressable>
+                        </Animated.View>
                     </Animated.View>
 
                     <Animated.View entering={FadeInUp.delay(650)}>
+                        <GovernmentDisclaimer style={{ marginTop: 16 }} />
                         <Text style={styles.footerText}>বিডি নার্সিং প্রিপারেশণ v1.0.0</Text>
                     </Animated.View>
                 </ScrollView>
@@ -288,7 +290,7 @@ export const MainScreen: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
     safeArea: {
         flex: 1,
-        backgroundColor: '#E8FBFF',
+        backgroundColor: '#EEF2FF',
     },
     pageGradient: {
         flex: 1,
@@ -302,7 +304,7 @@ const styles = StyleSheet.create({
         borderRadius: 24,
         paddingHorizontal: 18,
         paddingVertical: 22,
-        shadowColor: '#0B1A2D',
+        shadowColor: '#1E1B4B',
         shadowOffset: { width: 0, height: 12 },
         shadowOpacity: 0.24,
         shadowRadius: 16,
@@ -325,14 +327,14 @@ const styles = StyleSheet.create({
         fontFamily: 'Sora_700Bold',
     },
     heroSubtitle: {
-        color: '#E5F6FF',
+        color: '#E0E7FF',
         marginTop: 8,
         fontSize: 15,
         lineHeight: 22,
         fontFamily: 'Nunito_600SemiBold',
     },
     heroSupportText: {
-        color: '#D7F2FF',
+        color: '#C7D2FE',
         marginTop: 8,
         fontSize: 14,
         lineHeight: 20,
@@ -344,7 +346,7 @@ const styles = StyleSheet.create({
     sectionTitle: {
         fontSize: 20,
         lineHeight: 28,
-        color: '#1A1A18',
+        color: '#111827',
         fontFamily: 'Sora_600SemiBold',
         marginBottom: 12,
     },
@@ -362,7 +364,7 @@ const styles = StyleSheet.create({
         paddingTop: 12,
         paddingBottom: 10,
         borderWidth: 1,
-        borderColor: '#E6EEF7',
+        borderColor: '#E5E7EB',
         shadowColor: '#0F172A',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.08,
@@ -403,9 +405,9 @@ const styles = StyleSheet.create({
         lineHeight: 16,
     },
     instructionsCard: {
-        backgroundColor: '#ECFEFF',
+        backgroundColor: '#EEF2FF',
         borderWidth: 1,
-        borderColor: '#CFFAFE',
+        borderColor: '#E0E7FF',
         borderRadius: 18,
         padding: 14,
         marginBottom: 20,
@@ -418,7 +420,7 @@ const styles = StyleSheet.create({
     },
     instructionsTitle: {
         fontSize: 18,
-        color: '#164E63',
+        color: '#312E81',
         fontFamily: 'Sora_600SemiBold',
     },
     stepRow: {
@@ -430,7 +432,7 @@ const styles = StyleSheet.create({
         width: 22,
         height: 22,
         borderRadius: 11,
-        backgroundColor: '#0E7490',
+        backgroundColor: '#4338CA',
         justifyContent: 'center',
         alignItems: 'center',
         marginRight: 10,
@@ -443,7 +445,7 @@ const styles = StyleSheet.create({
     },
     stepText: {
         flex: 1,
-        color: '#134E4A',
+        color: '#312E81',
         fontSize: 13,
         lineHeight: 18,
         fontFamily: 'Nunito_600SemiBold',
@@ -469,8 +471,8 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         borderWidth: 2,
-        borderColor: '#BAE6FD',
-        backgroundColor: '#F0F9FF',
+        borderColor: '#C7D2FE',
+        backgroundColor: '#F5F5FF',
         marginBottom: 10,
     },
     avatarImage: {
@@ -479,7 +481,7 @@ const styles = StyleSheet.create({
         borderRadius: 31,
         marginBottom: 10,
         borderWidth: 2,
-        borderColor: '#BAE6FD',
+        borderColor: '#C7D2FE',
     },
     teamName: {
         textAlign: 'center',
@@ -491,7 +493,7 @@ const styles = StyleSheet.create({
     teamRole: {
         marginTop: 2,
         fontSize: 12,
-        color: '#0E7490',
+        color: '#4338CA',
         fontFamily: 'Nunito_600SemiBold',
     },
     teamEmail: {
@@ -567,7 +569,7 @@ const styles = StyleSheet.create({
     sheetPrimaryButton: {
         marginTop: 16,
         borderRadius: 14,
-        backgroundColor: '#0E7490',
+        backgroundColor: '#4338CA',
         paddingVertical: 13,
         alignItems: 'center',
     },
@@ -579,14 +581,14 @@ const styles = StyleSheet.create({
     sheetSecondaryButton: {
         marginTop: 10,
         borderRadius: 14,
-        backgroundColor: '#EFF6FF',
+        backgroundColor: '#EEF2FF',
         borderWidth: 1,
-        borderColor: '#BFDBFE',
+        borderColor: '#C7D2FE',
         paddingVertical: 13,
         alignItems: 'center',
     },
     sheetSecondaryText: {
-        color: '#1D4ED8',
+        color: '#3730A3',
         fontSize: 15,
         fontFamily: 'Nunito_700Bold',
     },

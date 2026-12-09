@@ -61,7 +61,7 @@ export const Badge: React.FC<BadgeProps> = ({
             <Text
                 style={{
                     fontSize: typography.scale.xs.fontSize,
-                    fontFamily: typography.fontBody,
+                    fontFamily: typography.fontBodySemibold,
                     fontWeight: typography.weights.semibold,
                     color: text,
                 }}

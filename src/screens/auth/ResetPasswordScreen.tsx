@@ -14,6 +14,7 @@ import Toast from 'react-native-toast-message';
 import { AuthStackParamList } from '../../navigation/types';
 import { useAuth } from '../../hooks/useAuth';
 import { formatApiError } from '../../utils/formatters';
+import { logHandledError } from '../../utils/networkError';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'ResetPassword'>;
 
@@ -72,7 +73,7 @@ export const ResetPasswordScreen: React.FC<Props> = ({ route, navigation }) => {
             });
             navigation.replace('Login');
         } catch (error: any) {
-            console.error('[ResetPasswordScreen] Reset error:', error);
+            logHandledError('[ResetPasswordScreen] Reset error:', error);
             Toast.show({
                 type: 'error',
                 text1: 'রিসেট ব্যর্থ হয়েছে',
@@ -193,7 +194,7 @@ export const ResetPasswordScreen: React.FC<Props> = ({ route, navigation }) => {
                         onPress={handleResetPassword}
                         disabled={isLoading}
                         style={{
-                            backgroundColor: isLoading ? '#93C5FD' : '#3B82F6',
+                            backgroundColor: isLoading ? '#A5B4FC' : '#4F46E5',
                             paddingVertical: 14,
                             paddingHorizontal: 24,
                             borderRadius: 8,
@@ -212,7 +213,7 @@ export const ResetPasswordScreen: React.FC<Props> = ({ route, navigation }) => {
                 </View>
 
                 <TouchableOpacity onPress={() => navigation.replace('Login')} disabled={isLoading}>
-                    <Text style={{ color: '#3B82F6', fontSize: 14, fontWeight: '600', textAlign: 'center' }}>
+                    <Text style={{ color: '#4F46E5', fontSize: 14, fontWeight: '600', textAlign: 'center' }}>
                         লগইনে ফিরে যান
                     </Text>
                 </TouchableOpacity>

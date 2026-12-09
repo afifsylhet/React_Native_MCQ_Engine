@@ -8,6 +8,9 @@ import {
     ActivityIndicator,
     KeyboardAvoidingView,
     Platform,
+    Modal,
+    FlatList,
+    Pressable,
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import Toast from 'react-native-toast-message';
@@ -16,6 +19,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { StudentType, ExamType } from '../../types/api.types';
 import { formatApiError } from '../../utils/formatters';
 import apiClient from '../../api/client';
+import { BD_DISTRICTS } from '../../utils/districts';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Register'>;
 
@@ -25,6 +29,7 @@ interface FormData {
     phoneNumber: string;
     examType: ExamType | null;
     studentType: StudentType | null;
+    homeDistrict: string | null;
     password: string;
     passwordConfirm: string;
 }
@@ -77,6 +82,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
         phoneNumber: '',
         examType: null,
         studentType: null,
+        homeDistrict: null,
         password: '',
         passwordConfirm: '',
     });
@@ -85,6 +91,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
     const [isLoading, setIsLoading] = useState(false);
     const [errors, setErrors] = useState<FormErrors>({});
     const [moduleStatuses, setModuleStatuses] = useState<ModuleStatus[]>([]);
+    const [districtPickerOpen, setDistrictPickerOpen] = useState(false);
 
     useEffect(() => {
         apiClient
@@ -137,6 +144,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
 
         if (!formData.examType) next.examType = 'আপনি কিসের প্রস্তুতি নিতে চান তা নির্বাচন করুন';
         if (!formData.studentType) next.studentType = 'আপনার প্রোগ্রাম নির্বাচন করুন';
+        if (!formData.homeDistrict) next.homeDistrict = 'আপনার জেলা নির্বাচন করুন';
 
         if (!formData.password) next.password = 'পাসওয়ার্ড প্রয়োজন';
         else if (!STRONG_PASSWORD_RE.test(formData.password))
@@ -161,6 +169,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
                 phoneNumber: formData.phoneNumber.trim(),
                 examType: formData.examType!,
                 studentType: formData.studentType!,
+                homeDistrict: formData.homeDistrict!,
                 password: formData.password,
                 passwordConfirm: formData.passwordConfirm,
             });
@@ -239,6 +248,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
     );
 
     const visibleStudentTypes = getVisibleStudentTypes();
+    const selectedDistrict = BD_DISTRICTS.find((d) => d.value === formData.homeDistrict);
     const lockedStudentTypes = getLockedStudentTypes();
 
     return (
@@ -297,14 +307,14 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
                                         alignItems: 'center',
                                         borderWidth: 1.5,
                                         borderColor: selected
-                                            ? '#3B82F6'
+                                            ? '#4F46E5'
                                             : errors.examType
                                                 ? '#EF4444'
                                                 : '#D1D5DB',
                                         borderRadius: 10,
                                         paddingVertical: 14,
                                         paddingHorizontal: 16,
-                                        backgroundColor: selected ? '#EFF6FF' : '#F9FAFB',
+                                        backgroundColor: selected ? '#EEF2FF' : '#F9FAFB',
                                     }}
                                 >
                                     <View
@@ -313,7 +323,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
                                             height: 20,
                                             borderRadius: 10,
                                             borderWidth: 2,
-                                            borderColor: selected ? '#3B82F6' : '#9CA3AF',
+                                            borderColor: selected ? '#4F46E5' : '#9CA3AF',
                                             marginRight: 12,
                                             alignItems: 'center',
                                             justifyContent: 'center',
@@ -325,7 +335,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
                                                     width: 10,
                                                     height: 10,
                                                     borderRadius: 5,
-                                                    backgroundColor: '#3B82F6',
+                                                    backgroundColor: '#4F46E5',
                                                 }}
                                             />
                                         )}
@@ -333,7 +343,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
                                     <Text
                                         style={{
                                             fontSize: 14,
-                                            color: selected ? '#1D4ED8' : '#1F2937',
+                                            color: selected ? '#3730A3' : '#1F2937',
                                             fontWeight: selected ? '600' : '400',
                                             flex: 1,
                                         }}
@@ -370,7 +380,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
                                         style={{
                                             borderWidth: 1,
                                             borderColor: selected
-                                                ? '#3B82F6'
+                                                ? '#4F46E5'
                                                 : errors.studentType
                                                     ? '#EF4444'
                                                     : '#D1D5DB',
@@ -378,7 +388,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
                                             paddingVertical: 12,
                                             paddingHorizontal: 16,
                                             backgroundColor: selected
-                                                ? '#EFF6FF'
+                                                ? '#EEF2FF'
                                                 : '#F9FAFB',
                                             flexDirection: 'row',
                                             alignItems: 'center',
@@ -391,7 +401,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
                                                 borderRadius: 9,
                                                 borderWidth: 2,
                                                 borderColor: selected
-                                                    ? '#3B82F6'
+                                                    ? '#4F46E5'
                                                     : '#9CA3AF',
                                                 marginRight: 12,
                                                 alignItems: 'center',
@@ -404,7 +414,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
                                                         width: 8,
                                                         height: 8,
                                                         borderRadius: 4,
-                                                        backgroundColor: '#3B82F6',
+                                                        backgroundColor: '#4F46E5',
                                                     }}
                                                 />
                                             )}
@@ -430,6 +440,139 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
                         )}
                     </View>
                 )}
+
+                {/* Home District — dropdown */}
+                <View style={{ marginBottom: 20 }}>
+                    <Text style={{ fontSize: 14, fontWeight: '600', color: '#1F2937', marginBottom: 8 }}>
+                        Home District
+                    </Text>
+                    <TouchableOpacity
+                        onPress={() => setDistrictPickerOpen(true)}
+                        disabled={isLoading}
+                        accessibilityRole="combobox"
+                        accessibilityLabel="Home District"
+                        style={{
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            borderWidth: 1,
+                            borderColor: errors.homeDistrict ? '#EF4444' : '#D1D5DB',
+                            borderRadius: 8,
+                            paddingVertical: 14,
+                            paddingHorizontal: 16,
+                            backgroundColor: '#F9FAFB',
+                        }}
+                    >
+                        <Text
+                            style={{ fontSize: 16, color: selectedDistrict ? '#1F2937' : '#9CA3AF', flex: 1 }}
+                            numberOfLines={1}
+                        >
+                            {selectedDistrict
+                                ? `${selectedDistrict.bn} (${selectedDistrict.value})`
+                                : 'আপনার জেলা নির্বাচন করুন'}
+                        </Text>
+                        <Text style={{ fontSize: 14, color: '#6B7280', marginLeft: 8 }}>▾</Text>
+                    </TouchableOpacity>
+                    {errors.homeDistrict && (
+                        <Text style={{ color: '#EF4444', fontSize: 12, marginTop: 4 }}>
+                            {errors.homeDistrict}
+                        </Text>
+                    )}
+                </View>
+
+                <Modal
+                    visible={districtPickerOpen}
+                    transparent
+                    animationType="fade"
+                    onRequestClose={() => setDistrictPickerOpen(false)}
+                >
+                    <Pressable
+                        onPress={() => setDistrictPickerOpen(false)}
+                        style={{
+                            flex: 1,
+                            backgroundColor: 'rgba(17,24,39,0.55)',
+                            justifyContent: 'center',
+                            paddingHorizontal: 20,
+                            paddingVertical: 60,
+                        }}
+                    >
+                        <Pressable
+                            onPress={() => { }}
+                            style={{
+                                backgroundColor: '#FFFFFF',
+                                borderRadius: 16,
+                                maxHeight: '100%',
+                                overflow: 'hidden',
+                            }}
+                        >
+                            <View
+                                style={{
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    paddingHorizontal: 20,
+                                    paddingVertical: 16,
+                                    borderBottomWidth: 1,
+                                    borderBottomColor: '#E5E7EB',
+                                }}
+                            >
+                                <Text style={{ fontSize: 17, fontWeight: '700', color: '#1F2937' }}>
+                                    Home District
+                                </Text>
+                                <TouchableOpacity
+                                    onPress={() => setDistrictPickerOpen(false)}
+                                    hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                                >
+                                    <Text style={{ fontSize: 18, color: '#6B7280' }}>✕</Text>
+                                </TouchableOpacity>
+                            </View>
+                            <FlatList
+                                data={BD_DISTRICTS}
+                                keyExtractor={(item) => item.value}
+                                initialNumToRender={20}
+                                renderItem={({ item }) => {
+                                    const selected = formData.homeDistrict === item.value;
+                                    return (
+                                        <TouchableOpacity
+                                            onPress={() => {
+                                                updateField('homeDistrict', item.value);
+                                                setDistrictPickerOpen(false);
+                                            }}
+                                            accessibilityRole="radio"
+                                            accessibilityState={{ selected }}
+                                            style={{
+                                                flexDirection: 'row',
+                                                alignItems: 'center',
+                                                paddingVertical: 14,
+                                                paddingHorizontal: 20,
+                                                backgroundColor: selected ? '#EEF2FF' : '#FFFFFF',
+                                                borderBottomWidth: 1,
+                                                borderBottomColor: '#F3F4F6',
+                                            }}
+                                        >
+                                            <Text
+                                                style={{
+                                                    flex: 1,
+                                                    fontSize: 15,
+                                                    color: selected ? '#3730A3' : '#1F2937',
+                                                    fontWeight: selected ? '600' : '400',
+                                                }}
+                                            >
+                                                {item.bn}
+                                                <Text style={{ color: '#6B7280', fontWeight: '400' }}>
+                                                    {`  ${item.value}`}
+                                                </Text>
+                                            </Text>
+                                            {selected && (
+                                                <Text style={{ color: '#4F46E5', fontSize: 16, fontWeight: '700' }}>✓</Text>
+                                            )}
+                                        </TouchableOpacity>
+                                    );
+                                }}
+                            />
+                        </Pressable>
+                    </Pressable>
+                </Modal>
 
                 {/* Password */}
                 <View style={{ marginBottom: 20 }}>
@@ -517,7 +660,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
                     onPress={handleRegister}
                     disabled={isLoading}
                     style={{
-                        backgroundColor: isLoading ? '#93C5FD' : '#3B82F6',
+                        backgroundColor: isLoading ? '#A5B4FC' : '#4F46E5',
                         paddingVertical: 14,
                         paddingHorizontal: 24,
                         borderRadius: 8,
@@ -566,7 +709,7 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
                         onPress={() => navigation.navigate('Login')}
                         disabled={isLoading}
                     >
-                        <Text style={{ color: '#3B82F6', fontSize: 14, fontWeight: '600' }}>
+                        <Text style={{ color: '#4F46E5', fontSize: 14, fontWeight: '600' }}>
                             সাইন ইন
                         </Text>
                     </TouchableOpacity>

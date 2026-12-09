@@ -48,7 +48,7 @@ export const SplashScreen: React.FC = () => {
                     style={{
                         fontSize: 40,
                         fontWeight: '700',
-                        color: '#007AFF',
+                        color: '#4F46E5',
                         marginBottom: 20,
                     }}
                 >
@@ -80,7 +80,7 @@ export const SplashScreen: React.FC = () => {
                         width: 12,
                         height: 12,
                         borderRadius: 6,
-                        backgroundColor: '#3B82F6',
+                        backgroundColor: '#4F46E5',
                         opacity: opacityAnim,
                     }}
                 />

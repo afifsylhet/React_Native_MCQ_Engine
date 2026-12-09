@@ -136,3 +136,5 @@ junit.xml
 
 # EAS Local Keystore Credentials
 credentials.json
+credentials/
+builds/

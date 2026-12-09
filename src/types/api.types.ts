@@ -32,6 +32,7 @@ export interface User {
     role: 'student' | 'instructor' | 'admin';
     studentType: StudentType;
     examType: ExamType;
+    homeDistrict?: string | null;
     profilePicture?: string;
     isEmailVerified: boolean;
     isActive: boolean;

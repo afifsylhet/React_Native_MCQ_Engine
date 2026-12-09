@@ -140,7 +140,7 @@ export const PastExamScreen: React.FC<PastExamScreenProps> = ({
                 <Text
                     style={{
                         fontSize: typography.scale['2xl'].fontSize,
-                        fontFamily: typography.fontDisplay,
+                        fontFamily: typography.fontDisplayBold,
                         fontWeight: typography.weights.bold,
                         color: colors.textPrimary,
                     }}
@@ -198,7 +198,7 @@ export const PastExamScreen: React.FC<PastExamScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.sm.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: colors.textPrimary,
                                         }}
@@ -229,7 +229,7 @@ export const PastExamScreen: React.FC<PastExamScreenProps> = ({
                         <Text
                             style={{
                                 fontSize: typography.scale.sm.fontSize,
-                                fontFamily: typography.fontBody,
+                                fontFamily: typography.fontBodySemibold,
                                 fontWeight: typography.weights.semibold,
                                 color: colors.textPrimary,
                                 marginBottom: spacing.md,
@@ -266,7 +266,7 @@ export const PastExamScreen: React.FC<PastExamScreenProps> = ({
                                     <Text
                                         style={{
                                             fontSize: typography.scale.base.fontSize,
-                                            fontFamily: typography.fontBody,
+                                            fontFamily: typography.fontBodySemibold,
                                             fontWeight: typography.weights.semibold,
                                             color: selectedYear
                                                 ? colors.textPrimary
@@ -419,7 +419,7 @@ export const PastExamScreen: React.FC<PastExamScreenProps> = ({
                                 <Text
                                     style={{
                                         fontSize: typography.scale.base.fontSize,
-                                        fontFamily: typography.fontDisplay,
+                                        fontFamily: typography.fontDisplayBold,
                                         fontWeight: typography.weights.bold,
                                         color: colors.textPrimary,
                                     }}

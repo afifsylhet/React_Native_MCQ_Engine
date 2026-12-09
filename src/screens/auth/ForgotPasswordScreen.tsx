@@ -14,6 +14,7 @@ import Toast from 'react-native-toast-message';
 import { AuthStackParamList } from '../../navigation/types';
 import { useAuth } from '../../hooks/useAuth';
 import { formatApiError } from '../../utils/formatters';
+import { logHandledError } from '../../utils/networkError';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'ForgotPassword'>;
 
@@ -56,7 +57,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
                 purpose: 'password_reset',
             });
         } catch (error: any) {
-            console.error('[ForgotPasswordScreen] Forgot password error:', error);
+            logHandledError('[ForgotPasswordScreen] Forgot password error:', error);
             const message = formatApiError(error);
             setError(message);
             Toast.show({
@@ -142,7 +143,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
                 <TouchableOpacity
                     onPress={() => navigation.replace('Login')}
                     style={{
-                        backgroundColor: '#3B82F6',
+                        backgroundColor: '#4F46E5',
                         paddingVertical: 14,
                         paddingHorizontal: 24,
                         borderRadius: 8,
@@ -170,7 +171,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
                         style={{
                             fontSize: 14,
                             fontWeight: '600',
-                            color: '#3B82F6',
+                            color: '#4F46E5',
                             textAlign: 'center',
                         }}
                     >
@@ -206,7 +207,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
                             style={{
                                 fontSize: 16,
                                 fontWeight: '600',
-                                color: '#3B82F6',
+                                color: '#4F46E5',
                             }}
                         >
                             ← ফিরে যান
@@ -283,7 +284,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
                         onPress={handleForgotPassword}
                         disabled={isLoading || !email}
                         style={{
-                            backgroundColor: isLoading || !email ? '#D1D5DB' : '#3B82F6',
+                            backgroundColor: isLoading || !email ? '#D1D5DB' : '#4F46E5',
                             paddingVertical: 14,
                             paddingHorizontal: 24,
                             borderRadius: 8,
@@ -323,7 +324,7 @@ export const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
                         >
                             <Text
                                 style={{
-                                    color: '#3B82F6',
+                                    color: '#4F46E5',
                                     fontSize: 14,
                                     fontWeight: '600',
                                 }}
